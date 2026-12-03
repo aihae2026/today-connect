@@ -1,0 +1,693 @@
+{
+ "status0": {
+  "configured": false,
+  "online": false,
+  "error": null,
+  "backup": {
+   "at": null,
+   "error": null
+  },
+  "webUrl": null,
+  "permissionWarning": null,
+  "devices": []
+ },
+ "headers": {
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'",
+  "x-powered-by": null
+ },
+ "badHost": {
+  "status": 403,
+  "text": "Forbidden"
+ },
+ "postNoOrigin": {
+  "status": 403,
+  "text": "Forbidden"
+ },
+ "postBadOrigin": {
+  "status": 403,
+  "text": "Forbidden"
+ },
+ "badJson": {
+  "status": 400,
+  "body": {
+   "error": "설정·경로·입력값을 확인해 주세요."
+  }
+ },
+ "devicesBeforeSetup": {
+  "status": 400,
+  "body": {
+   "error": "기관을 먼저 연결해 주세요."
+  }
+ },
+ "viewBeforeSetup": {
+  "status": 400,
+  "body": {
+   "error": "기관 설정이 필요합니다."
+  }
+ },
+ "setupErrors": {
+  "inst": {
+   "status": 400,
+   "body": {
+    "error": "기관코드와 중계 연결키를 확인해 주세요."
+   }
+  },
+  "token": {
+   "status": 400,
+   "body": {
+    "error": "기관코드와 중계 연결키를 확인해 주세요."
+   }
+  },
+  "url-parse": {
+   "status": 400,
+   "body": {
+    "error": "중계 서버 주소를 https://로 시작하는 전체 주소로 입력해 주세요."
+   }
+  },
+  "url-http": {
+   "status": 400,
+   "body": {
+    "error": "중계 서버 주소는 https://중계주소 또는 https://중계주소/<기관코드> 형식으로 입력해 주세요."
+   }
+  },
+  "url-path": {
+   "status": 400,
+   "body": {
+    "error": "중계 서버 주소는 https://중계주소 또는 https://중계주소/<기관코드> 형식으로 입력해 주세요."
+   }
+  },
+  "url-query": {
+   "status": 400,
+   "body": {
+    "error": "중계 서버 주소는 https://중계주소 또는 https://중계주소/<기관코드> 형식으로 입력해 주세요."
+   }
+  },
+  "rel-dir": {
+   "status": 400,
+   "body": {
+    "error": "폴더의 전체 경로를 입력해 주세요."
+   }
+  },
+  "same-dir": {
+   "status": 400,
+   "body": {
+    "error": "백업 폴더는 운영 DB와 다른 폴더를 선택해 주세요."
+   }
+  }
+ },
+ "setup": {
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ },
+ "setupAgain": {
+  "status": 400,
+  "body": {
+   "error": "기존 설정은 유지됩니다. 위치 변경은 서비스 종료 후 이관 절차를 이용해 주세요."
+  }
+ },
+ "deviceBad": {
+  "status": 400,
+  "body": {
+   "error": "기기 역할과 프로그램 권한을 확인해 주세요."
+  }
+ },
+ "pairingKeys": [
+  "v",
+  "institution",
+  "relayUrl",
+  "deviceId",
+  "role",
+  "key",
+  "relayToken"
+ ],
+ "teacherPairing": {
+  "v": 1,
+  "institution": "inst-a",
+  "relayUrl": "<RELAY>",
+  "deviceId": "<ID>",
+  "role": "teacher",
+  "key": "<KEY>",
+  "relayToken": "<TOK>"
+ },
+ "settingsShape": {
+  "keys": [
+   "institution",
+   "relayUrl",
+   "agentToken",
+   "databasePath",
+   "backupDirectory",
+   "backupKey",
+   "devices"
+  ],
+  "deviceKeys": [
+   "id",
+   "role",
+   "programs",
+   "key",
+   "relayToken"
+  ],
+  "relayUrl": "<RELAY>",
+  "databasePath": "<ROOT>/db/institution.sqlite",
+  "backupKeyBytes": 32,
+  "devices": [
+   {
+    "role": "admin",
+    "programs": []
+   },
+   {
+    "role": "teacher",
+    "programs": [
+     "p1"
+    ]
+   }
+  ]
+ },
+ "relayResults": [
+  {
+   "step": 1,
+   "action": "program.save",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 2,
+   "action": "member.save",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 3,
+   "action": "member.save",
+   "result": {
+    "ok": false,
+    "code": "invalid",
+    "error": "연락처 형식을 확인해 주세요."
+   }
+  },
+  {
+   "step": 4,
+   "action": "member.save",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 5,
+   "action": "session.save",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 6,
+   "action": "enrollment.change",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 7,
+   "action": "enrollment.change",
+   "result": {
+    "ok": false,
+    "code": "conflict",
+    "error": "정원이 찼습니다. 대기로 등록해 주세요."
+   }
+  },
+  {
+   "step": 8,
+   "action": "enrollment.change",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 9,
+   "action": "attendance.record",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 10,
+   "action": "program.save",
+   "result": {
+    "ok": false,
+    "code": "forbidden",
+    "error": "관리자 권한이 필요합니다."
+   }
+  },
+  {
+   "step": 11,
+   "action": "attendance.record",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 12,
+   "action": "attendance.record",
+   "result": {
+    "ok": false,
+    "code": "conflict",
+    "error": "이미 사용된 작업 번호입니다."
+   }
+  },
+  {
+   "step": 13,
+   "action": "intervention.create",
+   "result": {
+    "ok": true,
+    "data": {
+     "status": "committed",
+     "version": 1
+    }
+   }
+  },
+  {
+   "step": 14,
+   "action": "intervention.create",
+   "result": {
+    "ok": false,
+    "code": "invalid",
+    "error": "조치를 선택해 주세요."
+   }
+  },
+  {
+   "step": 15,
+   "action": "program.save",
+   "result": {
+    "ok": false,
+    "code": "conflict",
+    "error": "현재 참여인원보다 정원을 줄일 수 없습니다."
+   }
+  },
+  {
+   "step": 16,
+   "action": "nope.write",
+   "result": {
+    "ok": false,
+    "code": "invalid",
+    "error": "필수 입력값을 확인해 주세요."
+   }
+  },
+  {
+   "step": 17,
+   "action": "catalog.read",
+   "result": {
+    "ok": true,
+    "data": {
+     "programs": [
+      {
+       "code": "p1",
+       "name": "가짜 노래교실",
+       "time": "월 10:00",
+       "place": "1층",
+       "instructor": "강사A",
+       "capacity": 1,
+       "version": 1,
+       "participants": 1,
+       "waiting": 1,
+       "available": 0
+      }
+     ],
+     "members": [],
+     "limit": 2000,
+     "memberCount": 0
+    }
+   }
+  },
+  {
+   "step": 18,
+   "action": "roster.read",
+   "result": {
+    "ok": true,
+    "data": {
+     "session": {
+      "id": "s1",
+      "program": "p1",
+      "starts": "<TS>",
+      "status": "scheduled",
+      "version": 1
+     },
+     "rows": [
+      {
+       "member": "m1",
+       "registrationStatus": "active",
+       "name": "홍길동",
+       "attendance": "present",
+       "attendanceVersion": 1,
+       "eligible": true,
+       "display": "present"
+      }
+     ],
+     "interventions": []
+    }
+   }
+  },
+  {
+   "step": 19,
+   "action": "program.read",
+   "result": {
+    "ok": true,
+    "data": {
+     "enrollments": [
+      {
+       "program": "p1",
+       "member": "m2",
+       "status": "waiting",
+       "effective": "<TS>",
+       "version": 1,
+       "name": "김가짜",
+       "phone": ""
+      },
+      {
+       "program": "p1",
+       "member": "m1",
+       "status": "active",
+       "effective": "<TS>",
+       "version": 1,
+       "name": "홍길동",
+       "phone": "010-0000-0001"
+      }
+     ],
+     "sessions": [
+      {
+       "id": "s1",
+       "program": "p1",
+       "starts": "<TS>",
+       "status": "scheduled",
+       "version": 1
+      }
+     ],
+     "events": [
+      {
+       "seq": 2,
+       "program": "p1",
+       "member": "m2",
+       "status": "waiting",
+       "effective": "<TS>",
+       "actor": "<UUID>",
+       "reason": ""
+      },
+      {
+       "seq": 1,
+       "program": "p1",
+       "member": "m1",
+       "status": "active",
+       "effective": "<TS>",
+       "actor": "<UUID>",
+       "reason": "가짜 등록"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "pollBody": [
+  {
+   "id": "<ADMIN>",
+   "tokenHashOk": true
+  },
+  {
+   "id": "<TEACHER>",
+   "tokenHashOk": true
+  }
+ ],
+ "viewCatalog": {
+  "programs": [
+   {
+    "code": "p1",
+    "name": "가짜 노래교실",
+    "time": "월 10:00",
+    "place": "1층",
+    "instructor": "강사A",
+    "capacity": 1,
+    "version": 1,
+    "participants": 1,
+    "waiting": 1,
+    "available": 0
+   }
+  ],
+  "members": [
+   {
+    "no": "m2",
+    "name": "김가짜",
+    "phone": "",
+    "version": 1
+   },
+   {
+    "no": "m1",
+    "name": "홍길동",
+    "phone": "010-0000-0001",
+    "version": 1
+   }
+  ],
+  "limit": 2000,
+  "memberCount": 2
+ },
+ "viewProgram": {
+  "enrollments": [
+   {
+    "program": "p1",
+    "member": "m2",
+    "status": "waiting",
+    "effective": "<TS>",
+    "version": 1,
+    "name": "김가짜",
+    "phone": ""
+   },
+   {
+    "program": "p1",
+    "member": "m1",
+    "status": "active",
+    "effective": "<TS>",
+    "version": 1,
+    "name": "홍길동",
+    "phone": "010-0000-0001"
+   }
+  ],
+  "sessions": [
+   {
+    "id": "s1",
+    "program": "p1",
+    "starts": "<TS>",
+    "status": "scheduled",
+    "version": 1
+   }
+  ],
+  "events": [
+   {
+    "seq": 2,
+    "program": "p1",
+    "member": "m2",
+    "status": "waiting",
+    "effective": "<TS>",
+    "actor": "<UUID>",
+    "reason": ""
+   },
+   {
+    "seq": 1,
+    "program": "p1",
+    "member": "m1",
+    "status": "active",
+    "effective": "<TS>",
+    "actor": "<UUID>",
+    "reason": "가짜 등록"
+   }
+  ]
+ },
+ "viewRoster": {
+  "session": {
+   "id": "s1",
+   "program": "p1",
+   "starts": "<TS>",
+   "status": "scheduled",
+   "version": 1
+  },
+  "rows": [
+   {
+    "member": "m1",
+    "registrationStatus": "active",
+    "name": "홍길동",
+    "attendance": "present",
+    "attendanceVersion": 1,
+    "eligible": true,
+    "display": "present"
+   }
+  ],
+  "interventions": [
+   {
+    "id": "iv1",
+    "session": "s1",
+    "member": "m1",
+    "action": "유선연락",
+    "reasons": "[\"건강\"]",
+    "actor": "<UUID>",
+    "created": "<TS>",
+    "cancelled": 0,
+    "version": 1,
+    "name": "홍길동"
+   }
+  ]
+ },
+ "viewBad": {
+  "status": 400,
+  "body": {
+   "error": "지원하지 않는 조회입니다."
+  }
+ },
+ "viewNoSession": {
+  "status": 400,
+  "body": {
+   "error": "회차를 선택해 주세요."
+  }
+ },
+ "backup": {
+  "ok": true,
+  "path": "inst-a-<MS>.tcbackup",
+  "message": "암호화 사본 생성 완료. 클라우드 업로드 완료 여부는 클라우드 앱에서 확인하세요."
+ },
+ "backupContent": {
+  "meta": [
+   {
+    "key": "institution",
+    "value": "inst-a"
+   },
+   {
+    "key": "schema",
+    "value": "1"
+   }
+  ],
+  "members": [
+   {
+    "no": "m1",
+    "name": "홍길동"
+   },
+   {
+    "no": "m2",
+    "name": "김가짜"
+   }
+  ],
+  "operations": 8,
+  "tables": [
+   {
+    "name": "attendance",
+    "sql": "CREATE TABLE attendance(session TEXT REFERENCES sessions(id),member TEXT REFERENCES members(no),status TEXT NOT NULL CHECK(status IN ('present','absent','excused','unrecorded')),actor TEXT NOT NULL,updated TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY(session,member))"
+   },
+   {
+    "name": "audit",
+    "sql": "CREATE TABLE audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,operation TEXT NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,at TEXT NOT NULL)"
+   },
+   {
+    "name": "enrollment_events",
+    "sql": "CREATE TABLE enrollment_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,program TEXT NOT NULL,member TEXT NOT NULL,status TEXT NOT NULL,effective TEXT NOT NULL,actor TEXT NOT NULL,reason TEXT NOT NULL,FOREIGN KEY(program,member) REFERENCES enrollments(program,member))"
+   },
+   {
+    "name": "enrollments",
+    "sql": "CREATE TABLE enrollments(program TEXT REFERENCES programs(code),member TEXT REFERENCES members(no),status TEXT NOT NULL CHECK(status IN ('active','waiting','cancelled')),effective TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY(program,member))"
+   },
+   {
+    "name": "history_by_member",
+    "sql": "CREATE INDEX history_by_member ON enrollment_events(program,member,effective,seq)"
+   },
+   {
+    "name": "interventions",
+    "sql": "CREATE TABLE interventions(id TEXT PRIMARY KEY,session TEXT REFERENCES sessions(id),member TEXT REFERENCES members(no),action TEXT NOT NULL,reasons TEXT NOT NULL,actor TEXT NOT NULL,created TEXT NOT NULL,cancelled INTEGER NOT NULL DEFAULT 0,version INTEGER NOT NULL DEFAULT 1)"
+   },
+   {
+    "name": "members",
+    "sql": "CREATE TABLE members(no TEXT PRIMARY KEY,name TEXT NOT NULL,phone TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1)"
+   },
+   {
+    "name": "meta",
+    "sql": "CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT NOT NULL)"
+   },
+   {
+    "name": "operations",
+    "sql": "CREATE TABLE operations(id TEXT PRIMARY KEY,device TEXT NOT NULL,hash TEXT NOT NULL,result TEXT NOT NULL)"
+   },
+   {
+    "name": "programs",
+    "sql": "CREATE TABLE programs(code TEXT PRIMARY KEY,name TEXT NOT NULL,time TEXT NOT NULL,place TEXT NOT NULL,instructor TEXT NOT NULL,capacity INTEGER NOT NULL CHECK(capacity>=0),version INTEGER NOT NULL DEFAULT 1)"
+   },
+   {
+    "name": "sessions",
+    "sql": "CREATE TABLE sessions(id TEXT PRIMARY KEY,program TEXT NOT NULL REFERENCES programs(code),starts TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('scheduled','cancelled')),version INTEGER NOT NULL DEFAULT 1)"
+   }
+  ]
+ },
+ "pragmas": {
+  "journal_mode": "delete"
+ },
+ "revoke": {
+  "status": 200,
+  "body": {
+   "ok": true
+  }
+ },
+ "status1": {
+  "configured": true,
+  "online": true,
+  "error": null,
+  "institution": "inst-a",
+  "databasePath": "<ROOT>/db/institution.sqlite",
+  "backupDirectory": "<ROOT>/backup",
+  "backup": {
+   "at": "<TS>",
+   "error": null
+  },
+  "webUrl": "<RELAY>/inst-a",
+  "permissionWarning": null,
+  "devices": [
+   {
+    "id": "<UUID>",
+    "role": "admin",
+    "programs": []
+   }
+  ]
+ },
+ "root": {
+  "status": 200,
+  "assetCss": 200
+ }
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "name": "fake-host|inst-a",
+  "input": {
+   "hostname": "fake-host",
+   "institution": "inst-a",
+   "db": "/fake-root/db/inst-a.sqlite"
+  },
+  "output": "pc-fbffdbe8171bb5b151a0ae04275a7a0a"
+ },
+ {
+  "name": "DESKTOP-FAKE01|yh",
+  "input": {
+   "hostname": "DESKTOP-FAKE01",
+   "institution": "yh",
+   "db": "C:\\오늘의연결\\원본\\yh.sqlite"
+  },
+  "output": "pc-ede748135711835c317e9b7cc794a9b5"
+ }
+]

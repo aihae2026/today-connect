@@ -1,0 +1,105 @@
+# Cloudflare Pages 응답 헤더. **이 파일이 없으면 검색엔진 차단이 조용히 풀린다.**
+# 2026-08-31 복원: Pages 로 옮길 때(Vercel→Pages) 만들어 배포는 했는데 저장소에 남기지
+# 않아서, 다음 배포 때 noindex 가 사라질 상태였다. 라이브가 실제로 내보내던 값과 동일하게 적었다.
+# (robots.txt 는 착한 크롤러만 따른다 — 헤더가 실효적인 차단이다. 둘 다 유지한다.)
+#
+# ★ 2026-09-16 보안 헤더 회귀 복구 ─────────────────────────────────────────────
+# 위 2026-08-31 이전 때, 구 deploy/vercel.json 에 있던 보안 헤더 3개
+# (Referrer-Policy · X-Content-Type-Options · X-Frame-Options)가 이 파일로 옮겨오지
+# 않아 그동안 무방비였다. 그 3개를 되살리고, 같이 있어야 할 것들을 더했다.
+# vercel.json 은 Pages 에서 읽히지 않는다(Vercel 전용 포맷) — 참고용으로만 남아 있다.
+# 이 파일은 scripts/build-pages.mjs 가 dist/ 로 **그대로 복사**한다. 여기가 정본이다.
+#
+# ※ 주석은 반드시 줄 맨 앞(들여쓰기 없이)에 쓴다. 규칙 블록 안에 들여 쓴 주석을 Pages 가
+#   주석으로 보는지 실측하지 못했다 — 헤더로 잘못 읽히면 블록이 통째로 날아간다.
+#   설명은 이렇게 블록 **위**에 모아 둔다(아래 /fonts/* 도 같은 방식이다).
+#
+# 아래 /* 블록의 각 줄이 왜 그 값인지 ───────────────────────────────────────────
+#
+# X-Robots-Tag: noindex, nofollow, noarchive
+#   noarchive 는 구 vercel.json 과 같은 값으로 맞췄다. noindex 를 늦게 본 엔진이 이미
+#   떠 간 캐시 스냅샷을 계속 보여주는 것까지 막는다.
+#
+# X-Frame-Options: SAMEORIGIN
+#   ★ DENY 가 아니다. 절대 DENY 로 바꾸지 마라(구 vercel.json 값이 DENY 였다).
+#   index.html:2302 의 MSAL redirectUri 가 location.origin(=우리 오리진)이고 :2421 이
+#   acquireTokenSilent 를 쓴다. 무음 토큰 갱신은 로그인 서버로 띄운 **숨은 iframe** 이
+#   마지막에 우리 오리진으로 되돌아오는 방식이라, DENY 를 주면 그 마지막 단계에서 우리
+#   페이지가 우리 iframe 안에 못 들어가 로그인 갱신이 조용히 깨진다(사용자는 갑자기
+#   로그아웃된다). 클릭재킹은 **타 오리진**이 우리를 프레이밍하는 공격이므로 SAMEORIGIN
+#   으로 완전히 막힌다. 아래 CSP 의 frame-ancestors 'self' 도 같은 뜻으로 맞춰 뒀다.
+#
+# X-Content-Type-Options: nosniff
+#   서버가 말한 Content-Type 을 브라우저가 멋대로 추론해 바꾸지 못하게 한다.
+#   업로드된 파일이나 자료 폴더 응답이 HTML/JS 로 실행되는 경로를 끊는다.
+#
+# Referrer-Policy: no-referrer
+#   기관 슬러그가 주소에 드러난다(/yh · /demo). no-referrer 면 외부 링크를 눌러도 어느
+#   기관인지 상대 서버에 새지 않는다. 느슨하게 바꾸면 기관명이 남의 로그에 남는다.
+#
+# Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+#   지금 쓰지 않는 장치 권한을 애초에 닫는다. 나중에 사진 촬영이나 음성 입력을 붙이면
+#   해당 항목을 여기서 열어야 한다 — 안 열면 기능이 이유 없이 안 되는 것처럼 보인다.
+#
+# Strict-Transport-Security: max-age=31536000; includeSubDomains
+#   HTTPS 고정(1년). ★ includeSubDomains 는 이 호스트의 **모든 하위 도메인**까지 묶는다 —
+#   http 로만 서비스하는 하위 도메인이 생기면 그날로 접속이 끊긴다. 하위 도메인을 늘릴 때
+#   이 줄을 먼저 확인할 것. preload 는 넣지 않았다(등록하면 되돌리는 데 몇 달 걸린다).
+#
+# Content-Security-Policy-Report-Only: (아래 한 줄)
+#   ★★ 일부러 **Report-Only** 다. 강제로 켜면 위반이 곧 화면 깨짐이라, 심사 직전에 켤
+#   물건이 아니다. 운영 순서를 지켜라:
+#     1) 이대로 최소 하루 돌린다. 로그인(MS·구글·네이버) · 서비스워커 · PC 폴더 연동 ·
+#        기관 로고 표시를 한 번씩 밟으며 브라우저 콘솔의 CSP 위반을 모은다.
+#     2) 위반이 0 이 되도록 아래 출처 목록을 고친다.
+#     3) 그 다음에야 헤더 이름에서 `-Report-Only` 를 떼어 강제로 전환한다.
+#   ※ report-uri/report-to 를 두지 않았으므로 위반은 **콘솔에만** 뜬다. 서버에 모이지
+#     않으니 "아무 신고도 안 왔다"를 "위반이 없다"로 읽지 말 것 — 직접 밟아 봐야 한다.
+#
+#   출처는 2026-09-16 에 코드에서 실측한 것만 적었다. 추측으로 더하거나 빼지 마라:
+#   · script-src — cdn.jsdelivr.net(MSAL). ※ 2026-10-13 — tc-sync.js 는 더 이상 idb-keyval 을 주입하지
+#     않는다(IndexedDB 를 직접 연다). jsdelivr 허용은 MSAL 때문에 그대로 둔다(목록 불변).
+#     accounts.google.com(GSI 클라이언트), storage.googleapis.com(workbox).
+#     ★ 2026-11-01 W16 — 'wasm-unsafe-eval': /wasm/tc-web.js 가 WebAssembly 를 컴파일한다(eval 은 허용하지 않는다).
+#       없으면 강제 전환 때 WASM 이 막혀 화면이 JS 판으로만 돈다.
+#     ★ storage.googleapis.com 은 sw.js:13 의 importScripts 때문이다. CSP 는 sw.js
+#       응답에도 붙으므로 이걸 빼면 **서비스워커가 즉사**한다(오프라인·캐시 전멸).
+#     ★ 'unsafe-inline' 은 지금 구조에서 불가피한 타협이다 — index.html 이 거대한 인라인
+#       스크립트 한 덩어리이고 :2128 에 인라인 onload= 핸들러까지 있다. 빌드가 번들링
+#       없이 파일을 복사만 하므로 nonce/hash 를 붙일 자리가 없다. 인라인을 외부 파일로
+#       빼는 날 이 토큰을 지울 수 있다 — 그전에 지우면 앱이 아예 안 뜬다.
+#   · style-src — 인라인 style= 속성이 340곳, <style> 블록이 14개라 'unsafe-inline' 필요.
+#   · frame-src — login.microsoftonline.com(무음 갱신 iframe) · accounts.google.com(GSI
+#     버튼 iframe) · 'self'(그 iframe 이 마지막에 우리 오리진으로 돌아온다).
+#   · connect-src — API 오리진(index.html:2220) · 로그인 서버 · http://127.0.0.1:*
+#     (PC 브리지, index.html:2563, 기관 PC 자료 폴더 연동).
+#     ★ 브리지 포트가 실행마다 바뀌어 :* 가 필요하다. 그리고 **절대
+#       upgrade-insecure-requests 를 넣지 마라** — 넣는 순간 http://127.0.0.1 요청이
+#       https 로 승격돼 PC 폴더 연동이 통째로 끊긴다.
+#   · img-src — 기관 로고를 API 오리진에서 받아 blob 으로 그린다(index.html:2488).
+#   · font-src — 웹폰트는 전부 자체 호스팅이라 'self' 로 충분하다(아래 /fonts/* 참고).
+#   · form-action — **'self' 로 좁게 두고 위반을 관찰한다.** 현재 index.html 에 <form> 이
+#     하나도 없고, 네이버 로그인(:5487)은 폼 POST 가 아니라 new URL() 뒤 location.href
+#     최상위 이동이라 이 지시어에 걸리지 않는다. 그래서 일단 'self' 로 좁게 두고 위반이
+#     뜨는지 본다(아예 빼면 무제한이 되어 관찰조차 못 한다). 위반이 뜨면 그 목적지를
+#     여기 적어 넓힐 것.
+#   · Cross-Origin-Opener-Policy 는 일부러 **넣지 않았다** — 이번 점검에서 COOP 로 막을
+#     취약점이 나오지 않았고, 훗날 MSAL 팝업 경로를 되살릴 때 깨뜨릴 위험만 있다.
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://accounts.google.com https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.example.org; font-src 'self'; connect-src 'self' https://api.example.org https://login.microsoftonline.com https://accounts.google.com http://127.0.0.1:*; frame-src 'self' https://login.microsoftonline.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; form-action 'self'
+
+# ★ 손글씨 폰트 — 한 번 받으면 다시 받을 이유가 없는 정적 자산이다(현장은 휴대폰이다).
+# 서체는 unicode-range 로 두 벌로 쪼개 뒀다(-ks 560,592바이트 · -rest 2,474,812바이트).
+# 첫 방문에 실질적으로 -ks 만 받으므로, 그 한 번을 오래 붙잡아 두는 것이 특히 값지다.
+# 1년 + immutable 로 못박아 재방문 때는 네트워크를 아예 타지 않게 한다.
+# 함정 하나 — 파일명에 해시나 버전이 없다. immutable 을 준 이상 **같은 이름으로 내용을 바꾸면
+# 이미 받아 간 브라우저는 최대 1년 동안 옛 파일을 계속 쓴다**(강제로 비울 방법이 없다).
+# → 글꼴을 교체할 때는 파일을 덮어쓰지 말고 **새 파일명으로 올리고** CSS 의 url() 을 바꿀 것.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

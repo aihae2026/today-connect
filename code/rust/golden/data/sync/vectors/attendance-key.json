@@ -1,0 +1,48 @@
+[
+ {
+  "name": "zeros",
+  "fn": "번호접기",
+  "input": "00090001",
+  "output": "90001"
+ },
+ {
+  "name": "zero",
+  "fn": "번호접기",
+  "input": "0",
+  "output": "0"
+ },
+ {
+  "name": "000",
+  "fn": "번호접기",
+  "input": "000",
+  "output": "0"
+ },
+ {
+  "name": "alpha",
+  "fn": "번호접기",
+  "input": "M0001",
+  "output": "M0001"
+ },
+ {
+  "name": "space",
+  "fn": "번호접기",
+  "input": " 012 ",
+  "output": "12"
+ },
+ {
+  "name": "null",
+  "fn": "번호접기",
+  "input": null,
+  "output": ""
+ },
+ {
+  "name": "basic",
+  "fn": "출결키",
+  "input": {
+   "수업ID": "k1",
+   "날짜": "2026-10-30",
+   "회원번호": "090001"
+  },
+  "output": "k1\u001f2026-10-30\u001f90001"
+ }
+]

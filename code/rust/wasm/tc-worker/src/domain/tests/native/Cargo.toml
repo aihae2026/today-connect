@@ -1,0 +1,23 @@
+# 순수 로직(src/domain/pure) 네이티브 시험 전용 — 워커(wasm) 빌드와 무관하다.
+# 실행: cargo test --manifest-path rust/wasm/tc-worker/src/domain/tests/native/Cargo.toml
+[package]
+name = "tc-worker-domain-native"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+aes-gcm = "0.10"
+sha2 = "0.10"
+p256 = { version = "0.13", features = ["ecdsa"] }
+url = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+regex = "1"
+icu_collator = "2.4.0"
+icu_locale_core = "2.4.0"

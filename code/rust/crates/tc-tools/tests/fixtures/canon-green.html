@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>계약 시험용 최소 정본</title>
+<script src="https://example.invalid/sdk.js"></script>
+</head><body>
+<p>안내 문구에도 roundNo · sessionDate · "/api/attendance" 같은 낱말이 나온다 — 스크립트 밖이라 세지 않는다.</p>
+<script>
+/* roundNo: 주석 속 인용은 세지 않는다 — Date.UTC(2026, 0, 1) / 86400000 / 7 */
+const API_BASE = "http://localhost:8787";
+async function api(path, opts = {}) {
+  const r = await fetch(API_BASE + path, { method: opts.method || "GET", body: JSON.stringify(opts.body || null) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || "서버 오류");
+  return j;
+}
+const ROUND_EPOCH_UTC = Date.UTC(2026, 0, 1);
+function roundNoOf(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return 0;
+  const [y, m, d] = iso.split("-").map(Number);
+  const n = Math.floor((Date.UTC(y, m - 1, d) - ROUND_EPOCH_UTC) / 86400000 / 7) + 1;
+  return n > 0 ? n : 0;
+}
+function sessionDateOf(cls, colIdx) { return (cls._iso || [])[colIdx] || ""; }
+async function putAttendance(cls, colIdx, rows) {
+  const sessionDate = sessionDateOf(cls, colIdx);
+  if (!sessionDate) throw new Error("범위 밖 열");
+  return api("/api/attendance", { method: "PUT", body: {
+    classId: cls.id,
+    roundNo: roundNoOf(sessionDate), sessionDate,
+    rows: rows.map(r => ({ memberNo: r.memberNo, status: r.status || "" })),
+  } });
+}
+async function saveAttendanceToServer(cls, i, colIdx, status) {
+  const row = cls.rows[i];
+  const j = await putAttendance(cls, colIdx, [{ memberNo: row.memberNo, status }]);
+  if((j.skipped || []).length) throw new Error(`${row.name} 님은 건너뛰었습니다`);
+}
+async function submitAttendance() {
+  const cls = CUR, idx = CUR_COL;
+  const list = cls.rows.filter(x => x.memberNo);
+  const r = await putAttendance(cls, idx, list.map(x => ({ memberNo: x.memberNo, status: x.hist[idx] || "" })));
+  if (r.skipped.length) alert(`건너뜀 ${r.skipped.length}명`);
+}
+async function fsApplyPlan(plan) {
+  for (const a of plan.att) {
+    const res = await putAttendance(a.cls, a.round - 1, [{ memberNo: a.memberNo, status: a.to }]);
+    if (res.skipped.length) console.log("건너뜀", res.skipped);
+  }
+}
+</script>
+</body></html>

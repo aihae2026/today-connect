@@ -1,0 +1,122 @@
+[
+ {
+  "name": "weekly:2026-01-01",
+  "input": {
+   "sessionDate": "2026-01-01",
+   "recurrence": "weekly"
+  },
+  "output": 1
+ },
+ {
+  "name": "weekly:2026-01-07",
+  "input": {
+   "sessionDate": "2026-01-07",
+   "recurrence": "weekly"
+  },
+  "output": 1
+ },
+ {
+  "name": "weekly:2026-01-08",
+  "input": {
+   "sessionDate": "2026-01-08",
+   "recurrence": "weekly"
+  },
+  "output": 2
+ },
+ {
+  "name": "weekly:2026-09-07",
+  "input": {
+   "sessionDate": "2026-09-07",
+   "recurrence": "weekly"
+  },
+  "output": 36
+ },
+ {
+  "name": "biweekly:2026-09-07",
+  "input": {
+   "sessionDate": "2026-09-07",
+   "recurrence": "biweekly"
+  },
+  "output": 36
+ },
+ {
+  "name": "biweekly:2026-09-21",
+  "input": {
+   "sessionDate": "2026-09-21",
+   "recurrence": "biweekly"
+  },
+  "output": 38
+ },
+ {
+  "name": "weekly:2025-12-31",
+  "input": {
+   "sessionDate": "2025-12-31",
+   "recurrence": "weekly"
+  },
+  "output": 0
+ },
+ {
+  "name": "weekly:2025-12-25",
+  "input": {
+   "sessionDate": "2025-12-25",
+   "recurrence": "weekly"
+  },
+  "output": 0
+ },
+ {
+  "name": "weekly:2027-03-01",
+  "input": {
+   "sessionDate": "2027-03-01",
+   "recurrence": "weekly"
+  },
+  "output": 61
+ },
+ {
+  "name": "weekly:2028-02-29",
+  "input": {
+   "sessionDate": "2028-02-29",
+   "recurrence": "weekly"
+  },
+  "output": 113
+ },
+ {
+  "name": "daily:2026-09-07",
+  "input": {
+   "sessionDate": "2026-09-07",
+   "recurrence": "daily"
+  },
+  "output": 20260907
+ },
+ {
+  "name": "weekly:(empty)",
+  "input": {
+   "sessionDate": "",
+   "recurrence": "weekly"
+  },
+  "output": 0
+ },
+ {
+  "name": "weekly:2026-9-7",
+  "input": {
+   "sessionDate": "2026-9-7",
+   "recurrence": "weekly"
+  },
+  "output": 36
+ },
+ {
+  "name": "weekly:abc",
+  "input": {
+   "sessionDate": "abc",
+   "recurrence": "weekly"
+  },
+  "output": 0
+ },
+ {
+  "name": "weekly:2026-00-10",
+  "input": {
+   "sessionDate": "2026-00-10",
+   "recurrence": "weekly"
+  },
+  "output": 0
+ }
+]

@@ -1,0 +1,138 @@
+{
+ "handover": {
+  "rows": {
+   "enrollments": [
+    {
+     "memberNo": "0001",
+     "name": "가상회원",
+     "status": "active"
+    },
+    {
+     "memberNo": "0002",
+     "name": "(이름 확인 필요)",
+     "status": "inactive",
+     "nameBroken": true
+    },
+    {
+     "memberNo": "0003",
+     "name": "셋",
+     "status": "waiting"
+    }
+   ],
+   "attendance": [
+    {
+     "memberNo": "0001",
+     "roundNo": 1,
+     "sessionDate": "2026-05-10",
+     "status": "출석",
+     "recordedAt": "t1",
+     "recordedBy": null
+    },
+    {
+     "memberNo": "0001",
+     "roundNo": 2,
+     "sessionDate": "2026-05-17",
+     "status": "결석",
+     "recordedAt": "t2",
+     "recordedBy": "web"
+    },
+    {
+     "memberNo": "0002",
+     "roundNo": 1,
+     "sessionDate": "2026-06-01",
+     "status": "공결",
+     "recordedAt": "t9",
+     "recordedBy": "web"
+    },
+    {
+     "memberNo": "0003",
+     "roundNo": null,
+     "sessionDate": "2026-05-10",
+     "status": null,
+     "recordedAt": "t0",
+     "recordedBy": "web"
+    }
+   ],
+   "notices": [
+    {
+     "memberNo": "0001",
+     "sessionDate": "2026-05-17",
+     "submittedAt": null,
+     "method": null
+    },
+    {
+     "memberNo": "0003",
+     "sessionDate": "2026-05-10",
+     "submittedAt": "n1",
+     "method": "web"
+    }
+   ]
+  },
+  "counts": {
+   "attendance": 4,
+   "enrollments": 3,
+   "notices": 2
+  },
+  "hash": "9cf5139f5cc2fe1197b511de4859db85fc59aa22ed7b85ab262512000d0f8410"
+ },
+ "may": {
+  "rows": {
+   "attendance": [
+    {
+     "memberNo": "0001",
+     "roundNo": 1,
+     "sessionDate": "2026-05-10",
+     "status": "출석",
+     "recordedAt": "t1",
+     "recordedBy": null
+    },
+    {
+     "memberNo": "0003",
+     "roundNo": null,
+     "sessionDate": "2026-05-10",
+     "status": null,
+     "recordedAt": "t0",
+     "recordedBy": "web"
+    },
+    {
+     "memberNo": "0001",
+     "roundNo": 2,
+     "sessionDate": "2026-05-17",
+     "status": "결석",
+     "recordedAt": "t2",
+     "recordedBy": "web"
+    }
+   ],
+   "notices": [
+    {
+     "memberNo": "0003",
+     "sessionDate": "2026-05-10",
+     "submittedAt": "n1",
+     "method": "web"
+    },
+    {
+     "memberNo": "0001",
+     "sessionDate": "2026-05-17",
+     "submittedAt": null,
+     "method": null
+    }
+   ]
+  },
+  "counts": {
+   "attendance": 3,
+   "notices": 2
+  },
+  "hash": "00dfd8ef90ca8aaa1326500c78a4a7d6ecca97cabb9e89f6c89dae8f6e28f4aa"
+ },
+ "jul": {
+  "rows": {
+   "attendance": [],
+   "notices": []
+  },
+  "counts": {
+   "attendance": 0,
+   "notices": 0
+  },
+  "hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "name": "ascii",
+  "fn": "byteLength",
+  "input": "hello",
+  "output": 5
+ },
+ {
+  "name": "hangul",
+  "fn": "byteLength",
+  "input": "가나다",
+  "output": 6
+ },
+ {
+  "name": "mixed-90",
+  "fn": "byteLength",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa가",
+  "output": 90
+ },
+ {
+  "name": "mixed-91",
+  "fn": "byteLength",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa가",
+  "output": 91
+ },
+ {
+  "name": "emoji",
+  "fn": "byteLength",
+  "input": "안녕😀",
+  "output": 6
+ },
+ {
+  "name": "newline",
+  "fn": "byteLength",
+  "input": "줄\r\n바꿈",
+  "output": 8
+ },
+ {
+  "name": "ascii",
+  "fn": "messageType",
+  "input": "hello",
+  "output": "SMS"
+ },
+ {
+  "name": "hangul",
+  "fn": "messageType",
+  "input": "가나다",
+  "output": "SMS"
+ },
+ {
+  "name": "mixed-90",
+  "fn": "messageType",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa가",
+  "output": "SMS"
+ },
+ {
+  "name": "mixed-91",
+  "fn": "messageType",
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa가",
+  "output": "LMS"
+ },
+ {
+  "name": "emoji",
+  "fn": "messageType",
+  "input": "안녕😀",
+  "output": "SMS"
+ },
+ {
+  "name": "newline",
+  "fn": "messageType",
+  "input": "줄\r\n바꿈",
+  "output": "SMS"
+ }
+]

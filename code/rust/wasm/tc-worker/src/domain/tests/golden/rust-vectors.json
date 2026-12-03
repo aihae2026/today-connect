@@ -1,0 +1,149 @@
+{
+  "note": "Rust 가 js-vectors.json 의 시험용 열쇠로 만든 값. verify-rust.mjs 가 원본 JS 로 푼다.",
+  "names": [
+    {
+      "instId": 1,
+      "memberNo": "M0001",
+      "plain": "김복순",
+      "expect": "김복순",
+      "sealed": "v1.AwoRGB8mLTQ7QklQ.P-qBBDR7-7soWBt1LUIVv8gZCvysgaacdw",
+      "iv": "AwoRGB8mLTQ7QklQ"
+    },
+    {
+      "instId": 2,
+      "memberNo": "M0002",
+      "plain": "박영자",
+      "expect": "박영자",
+      "sealed": "v1.IikwNz5FTFNaYWhv.IqWrXzUpYkNcQ8w3mp_dqBaqLWCz1LyJoQ",
+      "iv": "IikwNz5FTFNaYWhv"
+    },
+    {
+      "instId": 37,
+      "memberNo": "0001",
+      "plain": "",
+      "expect": "",
+      "sealed": "v1.QUhPVl1ka3J5gIeO.CM8AI8xfxurUTW9vuWI7oQ",
+      "iv": "QUhPVl1ka3J5gIeO"
+    },
+    {
+      "instId": 1000000,
+      "memberNo": "1",
+      "plain": "Kim Bok-sun",
+      "expect": "Kim Bok-sun",
+      "sealed": "v1.YGdudXyDipGYn6at.AUmV_3ZSp0X5whCokH4Gdj6-wyaOH4aFc7so",
+      "iv": "YGdudXyDipGYn6at"
+    },
+    {
+      "instId": 1,
+      "memberNo": "M-가",
+      "plain": "🌸할머니",
+      "expect": "🌸할머니",
+      "sealed": "v1.f4aNlJuiqbC3vsXM.3WVRjyA0gfy_roThf4eXgxr6Kxuch1fmskTLaVs",
+      "iv": "f4aNlJuiqbC3vsXM"
+    },
+    {
+      "instId": 2,
+      "memberNo": "M0001",
+      "plain": "é",
+      "expect": "é",
+      "sealed": "v1.nqWss7rByM_W3eTr.v_16ciRTTtw-2JwGKiVbOJIMLA",
+      "iv": "nqWss7rByM_W3eTr"
+    },
+    {
+      "instId": 37,
+      "memberNo": "M0002",
+      "plain": "﻿앞BOM",
+      "expect": "앞BOM",
+      "sealed": "v1.vcTL0tng5-71_AMK.MVqg9c07ClrA2-v8VvJHojJYQqO1mrX0MQ",
+      "iv": "vcTL0tng5-71_AMK"
+    },
+    {
+      "instId": 1000000,
+      "memberNo": "0001",
+      "plain": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "expect": "가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+      "sealed": "v1.3OPq8fj_Bg0UGyIp.t4Cb4IpFvL0Pl0_ZW0zcRd2WGX_PM8aNub9b78pEPcaojgwBZQ3YPGRLW84DL_Ca3XH6ynRJCFphcoep6HWLiUQF2IL5QpE-NoW2IiEvIlOTjOy1VodzpObZ4qUCeS82LbT7WdyfmAcdx7U31GMVi5gUkRr2vvTr-ujuOJ01zcxpcKudLJerGRKGb8bWVgfy0cEoul9ZNHemym-svaoxWY4RNi9FXEmJsJgR7RZGC0KEigKrFGywS6p-SKW0u6MCcL2mIvKwQoMDBVG2blsKjZsf9EiYcvHuA1A030zCGzNT6oVRSt8c-45q6R78Akxpgsiib3KN_FlSBPOC-0B54AnppATMoFoMMFwZ_D1F3PHYEeIgO6Pc-4ljR7Izz21XRP-3tumIrPkZeGUc-bI4rza10dWF1AuRSYFvVBRCr5J6NmBEFa7Cvp-O0Mtu7RYCrNKlCym5OMfOih3lzqTDbbzWNKwPY-Wx_NGwXpoj767EgL6FsA0i7QhrylM3zDizrrMOvTpzDLkmch9qL_NP39rDx_tWT3Mc_0SbpQjDiBKICnLFcXckqxUDhWLPGyCmTCFreVr40FCTE1_j355SXtVGCUhZaR4cnmwCz0Oq4CEQ0QeQL8CmRKrdUDdQ-0R1lwGiIZmt8rXS59oCalHfruVWAys2RHfZZBJo_BYiir8cgKiZ09EXSfdcWCXuvdWiUOm9wL9SAxXdgOW89_A1xRHEIToJM99dMXg_a7-AbVkaNwPUg1xJA5qsp_GoeLN_hsGSW4xX2wY5CwfNfX5lGU8A3o7VcTr0bWn91dh4HEDZPdRHXih8-A",
+      "iv": "3OPq8fj_Bg0UGyIp"
+    },
+    {
+      "instId": 1,
+      "memberNo": "1",
+      "plain": "a.b.c",
+      "expect": "a.b.c",
+      "sealed": "v1.-wIJEBceJSwzOkFI.Z65JHIBCDQiiiFHjHA6faDL4L1In",
+      "iv": "-wIJEBceJSwzOkFI"
+    },
+    {
+      "instId": 2,
+      "memberNo": "M-가",
+      "plain": "줄\n바꿈\t탭",
+      "expect": "줄\n바꿈\t탭",
+      "sealed": "v1.GiEoLzY9REtSWWBn.hDe30rgBq4GA7f4wi_gMGzXdh8Aip0osbRvWXXQm",
+      "iv": "GiEoLzY9REtSWWBn"
+    },
+    {
+      "instId": 37,
+      "memberNo": "M0001",
+      "plain": "\u0000널",
+      "expect": "\u0000널",
+      "sealed": "v1.OUBHTlVcY2pxeH-G.hax8zinWdBSQ9Q6oeXJZg1ahQ_o",
+      "iv": "OUBHTlVcY2pxeH-G"
+    }
+  ],
+  "sms": [
+    {
+      "instId": 1,
+      "field": "accessKey",
+      "plain": "AKIAxxxxxxxxxxxxxxxx",
+      "sealed": "v1.HyYtNDtCSVBXXmVs.G-oL1xEWw55P1WNP6D3WEREhr0zFipTwRKYlsDrkdzF7kz-u"
+    },
+    {
+      "instId": 2,
+      "field": "secretKey",
+      "plain": "s3cr3t/+=키",
+      "sealed": "v1.PkVMU1phaG92fYSL.U6tSWfIIz3qHzmorBcUyxGhzyXzIUoJHjO2lwA"
+    },
+    {
+      "instId": 3,
+      "field": "serviceId",
+      "plain": "ncp:sms:kr:1234:svc",
+      "sealed": "v1.XWRrcnmAh46VnKOq.7cvShcM-ei_JXt9hKgn37ZLFDL2h_3smUMB0YaUZj3rJhNE"
+    },
+    {
+      "instId": 4,
+      "field": "callingNumber",
+      "plain": "01012345678",
+      "sealed": "v1.fIOKkZifpq20u8LJ.H8WXLAFX2iOGv6MQUVcDC396_DhGH6oZsurz"
+    }
+  ],
+  "vapid": [
+    {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/abc:def",
+      "authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL2ZjbS5nb29nbGVhcGlzLmNvbSIsImV4cCI6MTc5MzU0MzIwMCwic3ViIjoibWFpbHRvOnRlc3RAZXhhbXBsZS5pbnZhbGlkIn0.o-wH7MT6MtrlC_Z4xH5od1cTkJ9A8zhz_dc4dz167f2X-23A1ANa8sIAMA11wF9uYAcmeyg2v02iOXPX3xrflg, k=BJrfSIZUgNxKBicqfX0gzXuxfDG4o9rgPbfisUyJjAODghZTSTzSlRKeJdgLoWuAoJgln0a2MN1MbCPriaBMUjk"
+    },
+    {
+      "endpoint": "https://updates.push.services.mozilla.com:443/wpush/v2/x",
+      "authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3VwZGF0ZXMucHVzaC5zZXJ2aWNlcy5tb3ppbGxhLmNvbSIsImV4cCI6MTc5MzU0MzIwMCwic3ViIjoibWFpbHRvOnRlc3RAZXhhbXBsZS5pbnZhbGlkIn0.MFrQpCKYxGejP_ty845S3onIj4qJPDLspU0QKWmCe7wmub7csnEpyZLetTAmcL6j8P1FgNfC2YoqRc3MN1tQVA, k=BJrfSIZUgNxKBicqfX0gzXuxfDG4o9rgPbfisUyJjAODghZTSTzSlRKeJdgLoWuAoJgln0a2MN1MbCPriaBMUjk"
+    },
+    {
+      "endpoint": "https://web.push.apple.com/Q?x=1",
+      "authorization": "vapid t=eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJhdWQiOiJodHRwczovL3dlYi5wdXNoLmFwcGxlLmNvbSIsImV4cCI6MTc5MzU0MzIwMCwic3ViIjoibWFpbHRvOnRlc3RAZXhhbXBsZS5pbnZhbGlkIn0.aMTUTje8dOA23WREpUqEd5TCqHPUejR3NnJr4uh3QrhKRmMKzHx-qbSY7X60Jkgh9jrj2L0AgKtoiHSaxKHstQ, k=BJrfSIZUgNxKBicqfX0gzXuxfDG4o9rgPbfisUyJjAODghZTSTzSlRKeJdgLoWuAoJgln0a2MN1MbCPriaBMUjk"
+    }
+  ],
+  "syncKeys": [
+    {
+      "plain": "tcsync_rust-made",
+      "hash": "b32bf114c3fc411f55d03d98575a261cb0fce17d6f3c4a89df6521bc9168a080"
+    },
+    {
+      "plain": "tcsync_",
+      "hash": "c82de026e8994779802e00c55b28322542564d50f6a3984ddc7aa3c9e49fc9bf"
+    },
+    {
+      "plain": "tcsync_한글",
+      "hash": "db61f3093be63f1a0da4662003dfe8fd5f112853f201002b20e674e9680c17e7"
+    }
+  ],
+  "plainKeyFromFixed": "tcsync_AAkSGyQtNj9IUVpjbHV-h5CZoqu0vcbP2OHq8_wFDhc",
+  "fixedKeyBytes": "AAkSGyQtNj9IUVpjbHV-h5CZoqu0vcbP2OHq8_wFDhc"
+}

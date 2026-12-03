@@ -1,0 +1,41 @@
+{
+  "name": "todaysconnection-worker",
+  "version": "1.1.2",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "오늘의연결 — Cloudflare Workers 백엔드(Hono + D1). Azure Functions 판(backend-base/api)을 이식한 것.",
+  "scripts": {
+    "test": "node test/control-test.mjs && node test/deploy-defaults-test.mjs && node test/namebox-test.mjs && node test/catalog-test.mjs && node test/attendance-test.mjs && node test/attendance-past-round-test.mjs && node test/attendance-makeup-test.mjs && node test/attendance-makeup-migration-test.mjs && node test/interventions-test.mjs && node test/sms-policy-test.mjs && node test/terms-test.mjs && node test/schema-drift-test.mjs && node test/codes-gate-test.mjs && node test/analysis-test.mjs && node test/analysis-pc-test.mjs && node test/recurrence-test.mjs && node test/class-schema-fallback-test.mjs && node test/institution-text-size-test.mjs && node test/concurrency-test.mjs && node test/export-sync-test.mjs && node test/pcsync-schema-test.mjs && node test/pcsync-outbox-test.mjs && node test/pcsync-protocol-test.mjs && node test/retention-test.mjs && node test/iplock-test.mjs && node test/class-pass-revoke-test.mjs && node test/sms-auto-reserve-test.mjs && node test/sms-auto-rules-test.mjs && node test/sms-flow-kst-boundary-test.mjs && node test/sms-flow-e2e-test.mjs && node test/sms-auto-sent-route-test.mjs && node test/sms-auto-missed-test.mjs",
+    "test:smsflow": "node test/sms-auto-rules-test.mjs && node test/sms-flow-kst-boundary-test.mjs && node test/sms-flow-e2e-test.mjs && cd ../../agent && node --test test/sms-auto-flow.test.mjs",
+    "repro:smsflow": "node test/sms-flow-repro.mjs",
+    "test:analysis": "node test/analysis-test.mjs && node test/analysis-pc-test.mjs",
+    "test:analysis:runtime": "node test/analysis-runtime-test.mjs",
+    "test:analysis:cloud": "node test/analysis-cloud-test.mjs",
+    "preview:analysis": "node test/analysis-preview.mjs",
+    "test:iv": "node test/interventions-test.mjs",
+    "test:pc": "node test/pcsync-schema-test.mjs && node test/pcsync-outbox-test.mjs && node test/pcsync-protocol-test.mjs",
+    "test:retention": "node test/retention-test.mjs && node test/iplock-test.mjs",
+    "config": "node ../../scripts/tc-config.mjs wrangler",
+    "dev": "npm run -s config && wrangler dev",
+    "deploy": "npm run -s config && wrangler deploy",
+    "db:schema": "npm run -s config && wrangler d1 execute ${DB:?기관 DB 바인딩을 지정하십시오 — 예: DB=DB_기관주소대문자 npm run db:schema} --remote --file=../sql/schema-d1.sql",
+    "db:control": "npm run -s config && wrangler d1 execute CONTROL --remote --file=../sql/schema-control.sql",
+    "db:sms": "npm run -s config && wrangler d1 execute CONTROL --remote --file=../sql/migrate-control-add-sms.sql",
+    "test:policy": "node test/sms-policy-test.mjs",
+    "test:terms": "node test/terms-test.mjs",
+    "test:schema": "node test/schema-drift-test.mjs",
+    "db:terms": "npm run -s config && wrangler d1 execute ${DB:?기관 DB 바인딩을 지정하십시오 — 예: DB=DB_기관주소대문자 npm run db:terms} --remote --file=../sql/migrate-d1-terms.sql",
+    "db:policy": "npm run -s config && wrangler d1 execute ${DB:?기관 DB 바인딩을 지정하십시오 — 예: DB=DB_기관주소대문자 npm run db:policy} --remote --file=../sql/migrate-d1-add-sms-policy.sql",
+    "vapid": "node scripts/gen-vapid.mjs",
+    "test:name": "node test/namebox-test.mjs",
+    "name-kek": "node scripts/gen-name-kek.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.5",
+    "jose": "^6.2.10"
+  },
+  "devDependencies": {
+    "wrangler": "^4.127.1"
+  }
+}

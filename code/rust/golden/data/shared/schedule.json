@@ -1,0 +1,1075 @@
+[
+ {
+  "name": "scheduledOn:weeklyMon:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-06"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-07"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-09"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-14"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-21"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-08-24"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:weeklyMon:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklyMon:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-06"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-07"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-09"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-14"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-09-21"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-08-24"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:weeklySun:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-09-06"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-09-07"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-09-09"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-09-14"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-09-21"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-08-24"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweekly:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-09-06"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-09-07"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-09-09"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-09-14"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-09-21"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-08-24"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:biweeklyNoAnchor:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:daily:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-09-06"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-09-07"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-09-09"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-09-14"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-09-21"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-08-24"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:daily:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:daily:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-09-06",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-09-06"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-09-07",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-09-07"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-09-09",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-09-09"
+  },
+  "output": true
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-09-14",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-09-14"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-09-21",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-09-21"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-08-24",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-08-24"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:2026-02-30",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "2026-02-30"
+  },
+  "output": false
+ },
+ {
+  "name": "scheduledOn:defaultWeekly:x",
+  "input": {
+   "fn": "scheduledOn",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "date": "x"
+  },
+  "output": false
+ },
+ {
+  "name": "recentScheduleDates:weeklyMon",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "2026-08-31",
+   "2026-09-07",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28",
+   "2026-10-05"
+  ]
+ },
+ {
+  "name": "recentScheduleDates:weeklySun",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "2026-08-30",
+   "2026-09-06",
+   "2026-09-13",
+   "2026-09-20",
+   "2026-09-27",
+   "2026-10-04"
+  ]
+ },
+ {
+  "name": "recentScheduleDates:biweekly",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "",
+   "",
+   "",
+   "2026-09-07",
+   "2026-09-21",
+   "2026-10-05"
+  ]
+ },
+ {
+  "name": "recentScheduleDates:biweeklyNoAnchor",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ {
+  "name": "recentScheduleDates:daily",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-03",
+   "2026-10-04",
+   "2026-10-05"
+  ]
+ },
+ {
+  "name": "recentScheduleDates:defaultWeekly",
+  "input": {
+   "fn": "recentScheduleDates",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "today": "2026-10-05",
+   "count": 6
+  },
+  "output": [
+   "2026-08-26",
+   "2026-09-02",
+   "2026-09-09",
+   "2026-09-16",
+   "2026-09-23",
+   "2026-09-30"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:weeklyMon",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": [
+   "2026-09-07",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-10-05",
+   "2026-10-12",
+   "2026-10-19"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:weeklySun",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c2",
+    "day": "일",
+    "recurrence": "weekly"
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": [
+   "2026-09-06",
+   "2026-09-13",
+   "2026-09-20",
+   "2026-10-11",
+   "2026-10-18"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:biweekly",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c3",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": "2026-09-07"
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": [
+   "2026-09-07",
+   "2026-09-21",
+   "2026-10-05",
+   "2026-10-19"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:biweeklyNoAnchor",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c4",
+    "day": "월",
+    "recurrence": "biweekly",
+    "anchorDate": null
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": []
+ },
+ {
+  "name": "scheduleDatesBetween:daily",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c5",
+    "day": "",
+    "recurrence": "daily"
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": [
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-05",
+   "2026-09-06",
+   "2026-09-07",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-12",
+   "2026-09-13",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-19",
+   "2026-09-20",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-10",
+   "2026-10-11",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-17",
+   "2026-10-18",
+   "2026-10-19",
+   "2026-10-20"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:defaultWeekly",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c6",
+    "day": "수"
+   },
+   "from": "2026-09-01",
+   "to": "2026-10-20",
+   "cal": {
+    "terms": [
+     {
+      "id": "t1",
+      "name": "가을",
+      "start": "2026-09-01",
+      "end": "2026-12-20",
+      "breaks": [
+       {
+        "name": "추석",
+        "start": "2026-09-24",
+        "end": "2026-10-04"
+       }
+      ]
+     }
+    ],
+    "classOverrides": {
+     "c3": {
+      "start": "2026-09-07",
+      "end": "2026-11-30",
+      "breaks": []
+     }
+    }
+   }
+  },
+  "output": [
+   "2026-09-02",
+   "2026-09-09",
+   "2026-09-16",
+   "2026-09-23",
+   "2026-10-07",
+   "2026-10-14"
+  ]
+ },
+ {
+  "name": "scheduleDatesBetween:no-cal",
+  "input": {
+   "fn": "scheduleDatesBetween",
+   "cls": {
+    "id": "c1",
+    "day": "월",
+    "recurrence": "weekly"
+   },
+   "from": "2026-09-01",
+   "to": "2026-09-30",
+   "cal": null
+  },
+  "output": [
+   "2026-09-07",
+   "2026-09-14",
+   "2026-09-21",
+   "2026-09-28"
+  ]
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "name": "attendance",
+  "fn": "sha256hex(JSON.stringify(request))",
+  "input": {
+   "operationId": "op9",
+   "action": "attendance.record",
+   "payload": {
+    "session": "s1",
+    "member": "m1",
+    "status": "present"
+   },
+   "baseVersion": 0
+  },
+  "output": "237b5b432f5ece4fb8d6caf9002f326f1b1fef33ce6898944c84442a823745cd"
+ },
+ {
+  "name": "key-order-matters",
+  "fn": "sha256hex(JSON.stringify(request))",
+  "input": {
+   "action": "attendance.record",
+   "operationId": "op9",
+   "baseVersion": 0,
+   "payload": {
+    "member": "m1",
+    "session": "s1",
+    "status": "present"
+   }
+  },
+  "output": "03d62318ea9679327eba4d02bf1472335223b42b4c6be51c354ffc0a71e8101f"
+ },
+ {
+  "name": "unicode",
+  "fn": "sha256hex(JSON.stringify(request))",
+  "input": {
+   "operationId": "op2",
+   "action": "member.save",
+   "payload": {
+    "no": "m1",
+    "name": "홍길동",
+    "phone": "010-0000-0001"
+   }
+  },
+  "output": "2842fa4911043ad2b211bd51c5dd723ae6f9bae22644814d520dd9e702f81ccf"
+ }
+]

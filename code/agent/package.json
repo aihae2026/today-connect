@@ -1,0 +1,42 @@
+{
+  "name": "todaysconnection-agent",
+  "version": "1.1.2",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "오늘의연결 로컬 동기화 프로그램 — 서버의 가명 출결을 기관 PC로 내려받아 실명으로 복원하고, 담당자가 직접 결석 안내 문자를 보낸다.",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "local": "node src/local-first/service.mjs",
+    "relay": "node src/local-first/relay.mjs",
+    "test:local": "node --test test/local-first*.test.mjs test/migrate-legacy-local.test.mjs",
+    "package:local": "node scripts/build-local-first.mjs",
+    "start": "node src/index.mjs",
+    "once": "node src/index.mjs --once",
+    "sms:test": "node src/index.mjs --sms-test",
+    "package": "node scripts/build.mjs",
+    "migrate:pc": "node scripts/migrate-to-pc-original.mjs",
+    "test:pc-ui": "node --test test/pc-ui*.test.mjs",
+    "test:sms-flow": "node --test test/sms-auto-flow.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 test/pc-e2e.test.mjs test/e2e/pc-e2e-full.test.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "express": "^4.21.2",
+    "got": "^14.4.5",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.22.0",
+    "archiver": "^8.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "pkg": {
+    "assets": [
+      "web/**/*"
+    ]
+  }
+}

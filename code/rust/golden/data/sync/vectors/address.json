@@ -1,0 +1,84 @@
+[
+ {
+  "name": "ok",
+  "fn": "기관주소",
+  "input": "https://web.example.invalid/Inst-A/extra",
+  "output": {
+   "origin": "https://web.example.invalid",
+   "slug": "inst-a",
+   "url": "https://web.example.invalid/inst-a"
+  }
+ },
+ {
+  "name": "encoded",
+  "fn": "기관주소",
+  "input": "https://web.example.invalid/%EA%B0%80",
+  "output": {
+   "origin": "https://web.example.invalid",
+   "slug": "가",
+   "url": "https://web.example.invalid/%EA%B0%80"
+  }
+ },
+ {
+  "name": "http",
+  "fn": "기관주소",
+  "input": "http://web.example.invalid/inst-a",
+  "output": {
+   "error": "기관의 https 주소를 입력해 주세요."
+  }
+ },
+ {
+  "name": "no-slug",
+  "fn": "기관주소",
+  "input": "https://web.example.invalid/",
+  "output": {
+   "error": "기관코드까지 포함한 주소를 입력해 주세요."
+  }
+ },
+ {
+  "name": "userinfo",
+  "fn": "기관주소",
+  "input": "https://u:p@web.example.invalid/inst-a",
+  "output": {
+   "error": "기관의 https 주소를 입력해 주세요."
+  }
+ },
+ {
+  "name": "bad",
+  "fn": "기관주소",
+  "input": "nope",
+  "output": {
+   "error": "Invalid URL"
+  }
+ },
+ {
+  "name": "ok",
+  "fn": "서버주소",
+  "input": "https://api.example.invalid/path?q=1",
+  "output": "https://api.example.invalid"
+ },
+ {
+  "name": "empty",
+  "fn": "서버주소",
+  "input": "",
+  "output": {
+   "error": "기관 서버(API) 주소를 입력해 주세요. 기관 운영 담당자에게 받은 https:// 주소입니다."
+  }
+ },
+ {
+  "name": "http",
+  "fn": "서버주소",
+  "input": "http://api.example.invalid",
+  "output": {
+   "error": "기관 서버(API) 주소를 https:// 로 시작하는 전체 주소로 입력해 주세요."
+  }
+ },
+ {
+  "name": "bad",
+  "fn": "서버주소",
+  "input": "nope",
+  "output": {
+   "error": "기관 서버(API) 주소를 https:// 로 시작하는 전체 주소로 입력해 주세요."
+  }
+ }
+]

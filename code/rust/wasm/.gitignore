@@ -1,0 +1,6 @@
+# rust/wasm 작업공간 빌드 산출물 — 커밋 금지 (W16 통합: tc-web·tc-analysis-worker 의 .gitignore 를 여기로 합침)
+# 화면 WASM 결과물 deploy/wasm/tc-web.js 는 이 폴더 밖이라 영향 없음(커밋 대상).
+target/
+**/target/
+build/
+**/build/

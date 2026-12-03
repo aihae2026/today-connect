@@ -1,0 +1,31 @@
+{
+ "keyOrder": [
+  "v",
+  "schema",
+  "institution",
+  "at",
+  "ackSeq",
+  "dbHash",
+  "iv",
+  "tag",
+  "ciphertext"
+ ],
+ "header": {
+  "v": 2,
+  "schema": 2,
+  "institution": "inst-a",
+  "at": "2026-10-01T00:00:00.000Z",
+  "ackSeq": 3,
+  "dbHash": "a350825d28d5c15b815979ab3a662679bd37edfcab9b80dcd3e6fd823ec474d5",
+  "iv": "4Rqh6XBySe7SXFbk",
+  "tag": "IW7rLZGHxwR5k37rouBTSw==",
+  "ciphertext": "(283992 chars)"
+ },
+ "restore": {
+  "lastSeq": 3,
+  "ackedSeq": 0,
+  "lastAckSeq": null,
+  "backupAt": "2026-10-01T00:00:00.000Z",
+  "dbHash": "a350825d28d5c15b815979ab3a662679bd37edfcab9b80dcd3e6fd823ec474d5"
+ }
+}

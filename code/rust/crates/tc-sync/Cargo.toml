@@ -1,0 +1,36 @@
+[package]
+name = "tc-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# 설치 프로그램은 '오늘의연결-동기화.exe' 를 기대한다. 패키징 단계에서 이름을 바꾼다.
+[[bin]]
+name = "todaysconnection-sync"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+axum.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+sha2.workspace = true
+base64.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+anyhow.workspace = true
+rust-embed.workspace = true
+uuid.workspace = true
+croner = "4.0.2"
+regex = "1.13.1"
+url = "2.5.8"
+getrandom = "0.3"
+tc-pc = { path = "../tc-pc" }
+icu_collator = "2.4.0"
+icu_locale_core = "2.4.0"
+
+[lib]
+name = "tc_sync"
+path = "src/lib.rs"

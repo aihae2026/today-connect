@@ -1,0 +1,220 @@
+[
+ {
+  "name": "dueMonth:2026-10-01T00:00:00.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-10-01T00:00:00.000Z",
+   "hour": 9
+  },
+  "output": "2026-10"
+ },
+ {
+  "name": "kstToday:2026-10-01T00:00:00.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1790812800000
+  },
+  "output": "2026-10-01"
+ },
+ {
+  "name": "dueMonth:2026-10-01T00:00:01.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-10-01T00:00:01.000Z",
+   "hour": 9
+  },
+  "output": "2026-10"
+ },
+ {
+  "name": "kstToday:2026-10-01T00:00:01.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1790812801000
+  },
+  "output": "2026-10-01"
+ },
+ {
+  "name": "dueMonth:2026-09-30T23:59:59.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-09-30T23:59:59.000Z",
+   "hour": 9
+  },
+  "output": null
+ },
+ {
+  "name": "kstToday:2026-09-30T23:59:59.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1790812799000
+  },
+  "output": "2026-10-01"
+ },
+ {
+  "name": "dueMonth:2026-09-30T15:00:00.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-09-30T15:00:00.000Z",
+   "hour": 9
+  },
+  "output": null
+ },
+ {
+  "name": "kstToday:2026-09-30T15:00:00.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1790780400000
+  },
+  "output": "2026-10-01"
+ },
+ {
+  "name": "dueMonth:2026-10-15T12:00:00.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-10-15T12:00:00.000Z",
+   "hour": 9
+  },
+  "output": "2026-10"
+ },
+ {
+  "name": "kstToday:2026-10-15T12:00:00.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1792065600000
+  },
+  "output": "2026-10-15"
+ },
+ {
+  "name": "dueMonth:2026-12-31T15:30:00.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-12-31T15:30:00.000Z",
+   "hour": 9
+  },
+  "output": null
+ },
+ {
+  "name": "kstToday:2026-12-31T15:30:00.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1798731000000
+  },
+  "output": "2027-01-01"
+ },
+ {
+  "name": "dueMonth:2026-01-01T00:30:00.000Z",
+  "input": {
+   "fn": "dueMonth",
+   "now": "2026-01-01T00:30:00.000Z",
+   "hour": 9
+  },
+  "output": "2026-01"
+ },
+ {
+  "name": "kstToday:2026-01-01T00:30:00.000Z",
+  "input": {
+   "fn": "kstToday",
+   "nowMs": 1767227400000
+  },
+  "output": "2026-01-01"
+ },
+ {
+  "name": "previousMonth:2026-01-15",
+  "input": {
+   "fn": "previousMonth",
+   "today": "2026-01-15"
+  },
+  "output": "2025-12"
+ },
+ {
+  "name": "previousMonth:2026-03-01",
+  "input": {
+   "fn": "previousMonth",
+   "today": "2026-03-01"
+  },
+  "output": "2026-02"
+ },
+ {
+  "name": "previousMonth:2026-12-31",
+  "input": {
+   "fn": "previousMonth",
+   "today": "2026-12-31"
+  },
+  "output": "2026-11"
+ },
+ {
+  "name": "monthEnd:2026-02",
+  "input": {
+   "fn": "monthEnd",
+   "month": "2026-02"
+  },
+  "output": "2026-02-28"
+ },
+ {
+  "name": "monthEnd:2028-02",
+  "input": {
+   "fn": "monthEnd",
+   "month": "2028-02"
+  },
+  "output": "2028-02-29"
+ },
+ {
+  "name": "monthEnd:2026-12",
+  "input": {
+   "fn": "monthEnd",
+   "month": "2026-12"
+  },
+  "output": "2026-12-31"
+ },
+ {
+  "name": "asOfFor:2026-09@2026-10-05",
+  "input": {
+   "fn": "asOfFor",
+   "month": "2026-09",
+   "serverAsOf": "2026-10-05"
+  },
+  "output": "2026-09-30"
+ },
+ {
+  "name": "asOfFor:2026-10@2026-10-05",
+  "input": {
+   "fn": "asOfFor",
+   "month": "2026-10",
+   "serverAsOf": "2026-10-05"
+  },
+  "output": "2026-10-05"
+ },
+ {
+  "name": "asOfFor:2026-11@2026-10-05",
+  "input": {
+   "fn": "asOfFor",
+   "month": "2026-11",
+   "serverAsOf": "2026-10-05"
+  },
+  "output": {
+   "error": "ANALYSIS_FUTURE_MONTH"
+  }
+ },
+ {
+  "name": "asOfFor:2026-13@2026-10-05",
+  "input": {
+   "fn": "asOfFor",
+   "month": "2026-13",
+   "serverAsOf": "2026-10-05"
+  },
+  "output": {
+   "error": "ANALYSIS_BAD_MONTH"
+  }
+ },
+ {
+  "name": "asOfFor:2026-9@2026-10-05",
+  "input": {
+   "fn": "asOfFor",
+   "month": "2026-9",
+   "serverAsOf": "2026-10-05"
+  },
+  "output": {
+   "error": "ANALYSIS_BAD_MONTH"
+  }
+ }
+]

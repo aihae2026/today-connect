@@ -1,0 +1,181 @@
+{
+ "localGuard403": "이 PC의 프로그램 화면에서 사용해 주세요.",
+ "notReady": {
+  "status": 409,
+  "code": "NOT_READY",
+  "error": "아직 준비가 끝나지 않았습니다. 화면의 안내를 따라 주세요."
+ },
+ "offline": {
+  "status": 503,
+  "code": "OFFLINE",
+  "error": "서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요."
+ },
+ "fileLocked": "엑셀 파일을 닫고 다시 눌러 주세요.",
+ "setupReason": {
+  "config": "설정 파일에 빠진 값이 있습니다.",
+  "no-db": "원본 DB 가 아직 없습니다. 초기 이행을 먼저 해 주세요.",
+  "not-bootstrapped": "원본 DB 는 있지만 서버에서 자료를 다 받지 못했습니다(이행 전 또는 중단). 초기 이행을 마쳐 주세요."
+ },
+ "api": [
+  {
+   "method": "POST",
+   "path": "/api/shutdown",
+   "ok": {
+    "종료": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/state"
+  },
+  {
+   "method": "POST",
+   "path": "/api/sync",
+   "okKeys": [
+    "받은사건"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/backup/now",
+   "okKeys": [
+    "시각"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/conflicts/resolve",
+   "bad": {
+    "status": 400,
+    "error": "충돌 번호와 선택(pc/web)이 필요합니다."
+   },
+   "missing": {
+    "status": 404,
+    "error": "그 충돌 항목이 없습니다."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/pending-deletes/decide",
+   "bad": {
+    "status": 400,
+    "error": "키들과 결정(delete/keep)이 필요합니다."
+   },
+   "stale": {
+    "status": 409,
+    "code": "PENDING_STALE",
+    "error": "화면에 보인 삭제 대기 목록이 바뀌었습니다. 다시 확인해 주세요."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/pending-deletes/later",
+   "okKeys": [
+    "미룬시각"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/handover/retry",
+   "bad": {
+    "status": 400,
+    "error": "classId 가 필요합니다."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/handover/unsynced",
+   "bad": {
+    "status": 400,
+    "error": "classId·key·선택(pc/server)이 필요합니다."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/retention/check"
+  },
+  {
+   "method": "POST",
+   "path": "/api/retention/confirm",
+   "bad": {
+    "status": 400,
+    "error": "확인한 정리 제안 번호가 필요합니다."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/folder-sync"
+  },
+  {
+   "method": "POST",
+   "path": "/api/folder-sync/apply",
+   "noPlan": {
+    "status": 409,
+    "code": "NO_PLAN",
+    "error": "반영할 계획이 없습니다. [폴더 동기화]를 먼저 눌러 주세요."
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/folder-sync/discard",
+   "ok": {}
+  },
+  {
+   "method": "POST",
+   "path": "/api/folder-sync/regenerate"
+  },
+  {
+   "method": "POST",
+   "path": "/api/analysis/submit",
+   "bad": {
+    "status": 400,
+    "error": "달은 YYYY-MM 형식이어야 합니다."
+   }
+  }
+ ],
+ "bridge": {
+  "corsAllowHeaders": "Authorization, Content-Type, X-TC-Version",
+  "corsAllowMethods": "GET, POST, PUT, OPTIONS",
+  "badOrigin": {
+   "status": 403,
+   "error": "허용되지 않은 기관 화면입니다."
+  },
+  "badToken": {
+   "status": 401,
+   "error": "PC 연결 코드를 확인해 주세요."
+  },
+  "badSlug": {
+   "status": 403,
+   "error": "다른 기관의 폴더입니다."
+  },
+  "badScope": {
+   "status": 400,
+   "code": "BAD_SCOPE",
+   "error": "scope 는 'all' 또는 'term' 이어야 합니다."
+  },
+  "interventionsBad": {
+   "status": 400,
+   "error": "date 또는 memberNo 가 필요합니다."
+  },
+  "fileNotAllowed": {
+   "status": 400,
+   "error": "허용되지 않은 파일입니다."
+  },
+  "fileMissing": {
+   "status": 404,
+   "error": "파일이 없습니다.",
+   "missing": true
+  },
+  "fileVersion": {
+   "status": 409,
+   "error": "확인하는 동안 파일이 변경되었습니다. 다시 동기화해 주세요."
+  },
+  "files": [
+   "현재출석.xlsx",
+   "수업.csv",
+   "참여자.csv",
+   "출결.csv",
+   "읽어주세요.txt"
+  ]
+ }
+}

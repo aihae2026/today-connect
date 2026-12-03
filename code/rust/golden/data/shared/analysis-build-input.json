@@ -1,0 +1,1246 @@
+[
+ {
+  "name": "empty",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": []
+   },
+   "undated": 0
+  }
+ },
+ {
+  "name": "rows-only",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 33,
+     "session_date": "2026-08-17",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 35,
+     "session_date": "2026-08-31",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 38,
+     "session_date": "2026-09-21",
+     "status": "공결"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": null
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c2",
+     "round_no": 38,
+     "session_date": null,
+     "status": null
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 0,
+       "absent": 2,
+       "excused": 1,
+       "unknown": 0,
+       "previousPresent": 1,
+       "previousAbsent": 1,
+       "consecutive": 0,
+       "absentClasses": 1,
+       "lastAbsence": "2026-09-14",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 5,
+         "present": 1,
+         "absent": 3,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 3,
+         "present": 0,
+         "absent": 2,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 2,
+         "present": 1,
+         "absent": 1,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 1
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90002",
+      "metrics": {
+       "present": 1,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 1,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 1
+  }
+ },
+ {
+  "name": "full",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 33,
+     "session_date": "2026-08-17",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 35,
+     "session_date": "2026-08-31",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 38,
+     "session_date": "2026-09-21",
+     "status": "공결"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": null
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c2",
+     "round_no": 38,
+     "session_date": null,
+     "status": null
+    }
+   ],
+   "history": [
+    {
+     "member_no": "90001",
+     "action": "call",
+     "recorded_at": "2026-09-15T02:00:00.000Z",
+     "recorded_by": "staff@example.invalid"
+    },
+    {
+     "member_no": "90001",
+     "action": "visit",
+     "recorded_at": "2026-09-20T16:00:00.000Z",
+     "recorded_by": "홍담당"
+    },
+    {
+     "member_no": "90002",
+     "action": "call",
+     "recorded_at": "2026-08-01T00:00:00.000Z",
+     "recorded_by": "x@example.invalid"
+    }
+   ],
+   "scheduled": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-07",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-14",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-21",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-28",
+     "cancelled": 1
+    },
+    {
+     "member_no": "90003",
+     "class_id": "c2",
+     "session_date": "2026-09-10",
+     "cancelled": 0
+    }
+   ],
+   "windows": [
+    {
+     "member_no": "90001",
+     "start_date": "2026-08-01",
+     "end_date": "2026-12-31"
+    }
+   ]
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 0,
+       "absent": 2,
+       "excused": 1,
+       "unknown": 0,
+       "previousPresent": 1,
+       "previousAbsent": 1,
+       "consecutive": 0,
+       "absentClasses": 1,
+       "lastAbsence": "2026-09-14",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 3,
+         "present": 0,
+         "absent": 2,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 3,
+         "present": 0,
+         "absent": 2,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90002",
+      "metrics": {
+       "present": 1,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 1,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90003",
+      "metrics": {
+       "present": 0,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 1
+  }
+ },
+ {
+  "name": "period-168",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 168,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 33,
+     "session_date": "2026-08-17",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 35,
+     "session_date": "2026-08-31",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 38,
+     "session_date": "2026-09-21",
+     "status": "공결"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": null
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c2",
+     "round_no": 38,
+     "session_date": null,
+     "status": null
+    }
+   ],
+   "history": [
+    {
+     "member_no": "90001",
+     "action": "call",
+     "recorded_at": "2026-09-15T02:00:00.000Z",
+     "recorded_by": "staff@example.invalid"
+    },
+    {
+     "member_no": "90001",
+     "action": "visit",
+     "recorded_at": "2026-09-20T16:00:00.000Z",
+     "recorded_by": "홍담당"
+    },
+    {
+     "member_no": "90002",
+     "action": "call",
+     "recorded_at": "2026-08-01T00:00:00.000Z",
+     "recorded_by": "x@example.invalid"
+    }
+   ],
+   "scheduled": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-07",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-14",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-21",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-28",
+     "cancelled": 1
+    },
+    {
+     "member_no": "90003",
+     "class_id": "c2",
+     "session_date": "2026-09-10",
+     "cancelled": 0
+    }
+   ],
+   "windows": [
+    {
+     "member_no": "90001",
+     "start_date": "2026-08-01",
+     "end_date": "2026-12-31"
+    }
+   ]
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 168,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 1,
+       "absent": 3,
+       "excused": 1,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 1,
+       "lastAbsence": "2026-09-14",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 3,
+         "present": 0,
+         "absent": 2,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 3,
+         "present": 0,
+         "absent": 2,
+         "partial": 0,
+         "excused": 1,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90002",
+      "metrics": {
+       "present": 1,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 1,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 2,
+         "present": 1,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90003",
+      "metrics": {
+       "present": 0,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 1
+  }
+ },
+ {
+  "name": "bad-status",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "지각"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "error": "ANALYSIS_INVALID_SOURCE"
+  }
+ },
+ {
+  "name": "bad-round",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 0,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "error": "ANALYSIS_INVALID_SOURCE"
+  }
+ },
+ {
+  "name": "dup-row",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "출석"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "error": "ANALYSIS_INVALID_SOURCE"
+  }
+ },
+ {
+  "name": "makeup-present",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-17",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 38,
+     "session_date": "2026-09-21",
+     "status": "결석"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 1,
+       "absent": 1,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 1,
+       "absentClasses": 0,
+       "lastAbsence": "2026-09-21",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 3,
+         "present": 1,
+         "absent": 2,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 1
+        },
+        "recent": {
+         "expected": 3,
+         "present": 1,
+         "absent": 2,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 1
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 0
+  }
+ },
+ {
+  "name": "makeup-both-absent",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 36,
+     "session_date": "2026-09-07",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-16",
+     "status": "결석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 38,
+     "session_date": "2026-09-21",
+     "status": "결석"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 0,
+       "absent": 3,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 3,
+       "absentClasses": 1,
+       "lastAbsence": "2026-09-21",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 4,
+         "present": 0,
+         "absent": 4,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 4
+        },
+        "recent": {
+         "expected": 4,
+         "present": 0,
+         "absent": 4,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 4
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 0
+  }
+ },
+ {
+  "name": "makeup-excused-null",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": null
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-15",
+     "status": "공결"
+    },
+    {
+     "member_no": "90002",
+     "class_id": "c2",
+     "round_no": 37,
+     "session_date": "2026-09-15",
+     "status": "결석"
+    }
+   ],
+   "history": [],
+   "scheduled": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-07",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-14",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-21",
+     "cancelled": 0
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "session_date": "2026-09-28",
+     "cancelled": 1
+    },
+    {
+     "member_no": "90003",
+     "class_id": "c2",
+     "session_date": "2026-09-10",
+     "cancelled": 0
+    }
+   ],
+   "windows": []
+  },
+  "output": {
+   "input": {
+    "institutionName": "가짜복지관",
+    "asOf": "2026-09-30",
+    "periodDays": 56,
+    "items": [
+     {
+      "memberNo": "90001",
+      "metrics": {
+       "present": 0,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90002",
+      "metrics": {
+       "present": 0,
+       "absent": 1,
+       "excused": 1,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 1,
+       "absentClasses": 0,
+       "lastAbsence": "2026-09-15",
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 2,
+         "present": 0,
+         "absent": 1,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 1
+        },
+        "recent": {
+         "expected": 2,
+         "present": 0,
+         "absent": 1,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 1,
+         "consecutive": 1
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     },
+     {
+      "memberNo": "90003",
+      "metrics": {
+       "present": 0,
+       "absent": 0,
+       "excused": 0,
+       "unknown": 0,
+       "previousPresent": 0,
+       "previousAbsent": 0,
+       "consecutive": 0,
+       "absentClasses": 0,
+       "lastAbsence": null,
+       "lastContact": null,
+       "lastContactBy": null,
+       "days": {
+        "confirmed": false,
+        "all": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "recent": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        },
+        "previous": {
+         "expected": 0,
+         "present": 0,
+         "absent": 0,
+         "partial": 0,
+         "excused": 0,
+         "unknown": 0,
+         "consecutive": 0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "undated": 0
+  }
+ },
+ {
+  "name": "makeup-bad-status",
+  "input": {
+   "institutionName": "가짜복지관",
+   "asOf": "2026-09-30",
+   "periodDays": 56,
+   "rows": [
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-14",
+     "status": "출석"
+    },
+    {
+     "member_no": "90001",
+     "class_id": "c1",
+     "round_no": 37,
+     "session_date": "2026-09-16",
+     "status": "지각"
+    }
+   ],
+   "history": [],
+   "scheduled": [],
+   "windows": []
+  },
+  "output": {
+   "error": "ANALYSIS_INVALID_SOURCE"
+  }
+ }
+]

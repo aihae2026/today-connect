@@ -1,0 +1,52 @@
+[
+ {
+  "name": "win-case",
+  "fn": "samePath",
+  "input": {
+   "a": "C:\\Data\\DB",
+   "b": "c:\\data\\db\\",
+   "platform": "win32"
+  },
+  "output": true
+ },
+ {
+  "name": "win-diff",
+  "fn": "samePath",
+  "input": {
+   "a": "C:\\Data\\DB",
+   "b": "C:\\Data\\DB2",
+   "platform": "win32"
+  },
+  "output": false
+ },
+ {
+  "name": "win-slash",
+  "fn": "samePath",
+  "input": {
+   "a": "C:/Data/DB",
+   "b": "C:\\Data\\DB",
+   "platform": "win32"
+  },
+  "output": true
+ },
+ {
+  "name": "posix-case",
+  "fn": "samePath",
+  "input": {
+   "a": "/data/DB",
+   "b": "/data/db",
+   "platform": "linux"
+  },
+  "output": false
+ },
+ {
+  "name": "posix-trailing",
+  "fn": "samePath",
+  "input": {
+   "a": "/data/db/",
+   "b": "/data/db",
+   "platform": "linux"
+  },
+  "output": true
+ }
+]

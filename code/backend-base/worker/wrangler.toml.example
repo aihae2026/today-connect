@@ -1,0 +1,45 @@
+# ★ 생성 파일 — 손으로 고치지 말 것. 원본은 config/deploy.json, 생성은 node scripts/tc-config.mjs wrangler
+#   (scripts/release/*.sh 와 이 폴더의 npm 스크립트가 wrangler 를 부르기 전에 저절로 다시 만든다.) 설명은 docs/self-hosting.md.
+#   비밀값(SESSION_JWT_SECRET · NAME_KEK · SENS_KEK · VAPID_PRIVATE_JWK · NAVER_CLIENT_SECRET)은 여기 없다 — wrangler secret put.
+name = "todaysconnection-worker"
+main = "src/index.js"
+compatibility_date = "2026-08-28"
+
+# 분석 워커(backend-base/analysis-worker/wrangler.toml 의 name)를 먼저 배포한다.
+[[services]]
+binding = "ANALYSIS"
+service = "todaysconnection-analysis"
+
+[observability]
+enabled = true
+
+# 기관마다 별도 D1. 바인딩 이름 = DB_<기관 주소 대문자, 하이픈은 밑줄>(worker/src/db.js dbFor). 없으면 503 — 기본 DB 는 두지 않는다.
+[[d1_databases]]
+binding = "DB_DEMO"
+database_name = "todaysconnection-demo"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+# 공용 컨트롤 DB — 기관 목록·관리자·동기화 키(참여자 데이터 없음).
+[[d1_databases]]
+binding = "CONTROL"
+database_name = "todaysconnection-control"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# 강사 코드 대입 방어 속도 제한. period 는 10 만 쓴다(60 은 적용되지 않는 것을 실측).
+[[unsafe.bindings]]
+name = "CODE_RL_IP"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 10 }
+
+# 비밀이 아닌 설정값. CORS_ALLOWED_ORIGINS 에 없는 화면 주소에서는 API 호출이 전부 실패한다.
+[vars]
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = "mailto:ops@example.org"
+ENTRA_CLIENT_ID = ""
+DEV_ENTRA_TENANT_ID = "00000000-0000-0000-0000-000000000000"
+GOOGLE_CLIENT_ID = ""
+NAVER_CLIENT_ID = ""
+DEV_EMAIL_DOMAIN = "dev.example.org"
+DEV_RESERVED_DOMAINS = ""
+CORS_ALLOWED_ORIGINS = "http://localhost:8787,https://app.example.org"

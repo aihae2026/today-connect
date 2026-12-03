@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의연결 — PC 원본</title>
+<style>
+:root{--paper:#F5F7F1;--card:#fff;--ink:#16211A;--ink2:#44544A;--muted:#6E7E72;--line:#DCE2D4;
+  --accent:#00702E;--bad:#C62833;--warn:#A86F00;--ok:#00873A}
+@media (prefers-color-scheme:dark){:root{--paper:#11150F;--card:#191E18;--ink:#E7EDE4;--ink2:#B2BEB0;
+  --muted:#8E9C90;--line:#2A322A;--accent:#6BCF92;--bad:#EE6E75;--warn:#DFAE45;--ok:#5CC97F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:22px 16px 80px}
+h1{font-size:22px;margin:0 0 2px}
+h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.bar{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:14.5px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:6px}
+.dot.on{background:var(--ok)} .dot.late{background:var(--warn)} .dot.err{background:var(--bad)}
+.sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink2);border-radius:9px;padding:8px 15px;cursor:pointer}
+button.pri{background:var(--accent);color:#fff;border-color:transparent}
+button.bad{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin-bottom:14px}
+.note{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--card);border-radius:0 8px 8px 0;
+  padding:10px 14px;font-size:15px;margin:10px 0;line-height:1.65}
+.note.bad{border-left-color:var(--bad)} .note.ok{border-left-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--muted);font-size:13.5px}
+code,.cmd{font-family:Consolas,"D2Coding",monospace;font-size:13px}
+.cmd{display:block;white-space:pre-wrap;word-break:break-all;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:6px 0}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:9px;background:var(--paper);border:1px solid var(--line)}
+.pill.bad{color:var(--bad);border-color:var(--bad)} .pill.ok{color:var(--ok);border-color:var(--ok)}
+label.ch{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:18px;height:18px}
+.hide{display:none}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92%;background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:9px;font-size:15px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>오늘의연결 <span id="inst"></span></h1>
+  <div class="sub">이 PC 가 기관 자료의 원본입니다. 이 화면은 이 PC 안에서만 열립니다.</div>
+  <div id="authNote" class="note bad hide" role="alert"></div>
+
+  <!-- 준비 전(설정 모자람·초기 이행 전) -->
+  <section id="setup" class="hide">
+    <div class="card">
+      <h2>아직 준비가 끝나지 않았습니다</h2>
+      <div id="setupWhy" class="note bad"></div>
+      <div id="setupConf"></div>
+      <h2 style="margin-top:14px">초기 이행 순서</h2>
+      <ol id="setupSteps"></ol>
+      <div class="muted">미리 보기(아무것도 바꾸지 않습니다)</div><code class="cmd" id="cmdDry"></code>
+      <div class="muted">실제 이행</div><code class="cmd" id="cmdRun"></code>
+      <div class="muted" id="setupKey"></div>
+      <div class="note">이행 명령은 이 프로그램이 <b>꺼진 뒤에</b> 실행합니다 — 먼저 아래 [프로그램 끄기] 를 누르십시오. 이행이 끝나면 다시 켜십시오(위 ④). 그때부터 서버와 자동으로 맞춰집니다.</div>
+    </div>
+    <div class="card">
+      <h2>프로그램 끄기</h2>
+      <div class="muted">동기화를 멈추고 백업을 마친 뒤 닫힙니다(정상 종료 — 저절로 다시 켜지지 않습니다). 작업 관리자로 강제로 끄면 5분 뒤 다시 켜집니다.</div>
+      <div class="row"><button class="bad" id="bShutdownSetup">프로그램 끄기</button></div>
+    </div>
+  </section>
+
+  <section id="main" class="hide">
+    <div class="bar">
+      <span><span id="dot" class="dot"></span><b id="conn">확인 중</b></span>
+      <span>마지막 확인 <b id="tPoll">-</b></span>
+      <span>마지막 올림 <b id="tPush">-</b></span>
+      <span>마지막 백업 <b id="tBackup">-</b></span>
+      <span>받고 확인 못 한 것 <b id="nUnacked">0</b> · 아직 못 올린 것 <b id="nOutbox">0</b></span>
+      <span class="sp"><button class="pri" id="bSync">지금 동기화</button><button id="bBackup">지금 백업</button></span>
+    </div>
+    <div id="warns"></div>
+
+    <div class="card">
+      <h2>엑셀 폴더 동기화</h2>
+      <div class="muted">엑셀 폴더: <span id="dirExcel"></span> · 마지막 동기화 <span id="tExcel">-</span></div>
+      <div class="row"><button class="pri" id="bFolder">폴더 동기화</button></div>
+      <div id="folderMsg"></div>
+      <div id="plan"></div>
+    </div>
+
+    <div class="card" id="cardDel">
+      <h2>삭제 대기</h2>
+      <div id="delBody"></div>
+    </div>
+
+    <div class="card" id="cardConf">
+      <h2>웹과 값이 달랐던 칸</h2>
+      <div id="confBody"></div>
+    </div>
+
+    <div class="card" id="cardHand">
+      <h2>종료한 수업 옮겨 받기</h2>
+      <div id="handBody"></div>
+    </div>
+
+    <div class="card">
+      <h2>학기 정리 (서버에서 지난 기록 지우기)</h2>
+      <div class="muted">PC 원본에는 그대로 남습니다. 서버에서만 지웁니다. 사람이 확인해야만 진행합니다.</div>
+      <div class="row"><button id="bRetCheck">서버 제안 대조</button></div>
+      <div id="retBody"></div>
+    </div>
+
+    <div class="card">
+      <h2>연결 분석</h2>
+      <div id="anaBody" class="muted"></div>
+      <div class="row"><button id="bAna">지난달 지표 올리기</button></div>
+    </div>
+
+    <div class="card">
+      <h2>원본 상태</h2>
+      <table><tbody id="infoBody"></tbody></table>
+      <div class="row"><button id="bCode">웹 연결 코드 보기</button> <button id="bInstall">설치 ID 복사</button></div>
+      <div class="muted">설치 ID 는 원본 PC 를 바꿀 때 운영 담당에게 알려 주는 값입니다(새 PC 의 이 값으로 기관을 다시 묶습니다). 비밀값이 아닙니다.</div>
+      <code class="cmd hide" id="code"></code>
+      <div class="muted">연결 코드는 기관 웹 [관리 › PC 연결]에 한 번 붙여 넣습니다. 다른 사람에게 보내지 마세요.</div>
+    </div>
+    <div class="card">
+      <h2>프로그램 끄기</h2>
+      <div class="muted">PC 원본 프로그램은 창 없이 뒤에서 돕니다. 끌 때는 이 버튼을 쓰십시오 — 동기화를 멈추고 백업을 마친 뒤 닫힙니다.
+        작업 관리자로 강제로 끄면 '오류로 꺼짐' 으로 보고 5분 뒤 저절로 다시 켜집니다. 다시 켜려면 PC 에 다시 로그인하십시오.</div>
+      <div class="row"><button class="bad" id="bShutdown">프로그램 끄기</button></div>
+    </div>
+  </section>
+</div>
+<div id="msg"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ago = iso => { if (!iso) return "없음"; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? "방금" : m < 60 ? m + "분 전" : m < 1440 ? Math.round(m / 60) + "시간 전" : Math.round(m / 1440) + "일 전"; };
+const when = iso => iso ? new Date(iso).toLocaleString("ko-KR") : "-";
+const show = (el, on) => el.classList.toggle("hide", !on);
+let S = null, busy = false, planSel = { del: new Set(), choice: {} };
+function toast(t) { const m = $("msg"); m.textContent = t; m.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = "none", 5000); }
+/* 소유자 세션(session.mjs) — 세션이 끝나면(프로그램 다시 켜짐·12시간 지남) /api/* 가 401. 바로가기로 다시 열라고 안내하고 화면을 비운다. */
+const AUTH_HELP = "이 화면을 연 세션이 끝났습니다. 바탕화면의 '오늘의연결 화면 열기' 바로가기로 화면을 다시 여세요.";
+function authLost(msg) {
+  S = null; $("authNote").textContent = msg || AUTH_HELP; show($("authNote"), true);
+  show($("setup"), false); show($("main"), false);
+}
+async function call(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  const j = await r.json().catch(() => ({ ok: false, error: "응답을 읽지 못했습니다." }));
+  if (r.status === 401) { authLost(j.error); const e = new Error(j.error || AUTH_HELP); e.code = "AUTH_REQUIRED"; throw e; }
+  if (!r.ok && r.status !== 207) { const e = new Error(j.error || "처리하지 못했습니다."); e.code = j.code; e.detail = j.detail; throw e; }
+  return j;
+}
+async function run(btn, fn) {
+  if (busy) return; busy = true; if (btn) btn.disabled = true;
+  try { await fn(); } catch (e) { toast(e.message); } finally { busy = false; if (btn) btn.disabled = false; load(); }
+}
+const val = v => v == null ? "(없음)" : typeof v === "object" ? (v.status || JSON.stringify(v)) : String(v);
+const fieldName = f => ({ status: "출결", note: "메모", name: "이름", row: "줄 전체", recordedBy: "기록자", "push.rejected": "서버가 거절" }[f] || f);
+
+async function load() {
+  let r;
+  try { r = await fetch("/api/state"); } catch { $("conn").textContent = "프로그램과 연결이 끊겼습니다"; $("dot").className = "dot err"; return; }
+  if (r.status === 401) return authLost((await r.json().catch(() => ({}))).error);
+  try { S = await r.json(); } catch { $("conn").textContent = "프로그램과 연결이 끊겼습니다"; $("dot").className = "dot err"; return; }
+  show($("authNote"), false);
+  $("inst").textContent = S.기관 ? "— " + S.기관 : "";
+  show($("setup"), !S.준비); show($("main"), !!S.준비);
+  if (!S.준비) return drawSetup();
+  drawMain();
+}
+function drawSetup() {
+  $("setupWhy").textContent = S.이유;
+  const c = S.설정필요 || {};
+  $("setupConf").innerHTML = (c.빠짐?.length || c.문제?.length)
+    ? `<div class="note bad">설정 파일(<code>${esc(S.설정파일)}</code>)을 확인해 주세요.<br>${c.빠짐.map(k => "· 빠진 값: " + esc(k)).join("<br>")}${c.문제.length ? "<br>" + c.문제.map(p => "· " + esc(p)).join("<br>") : ""}</div>` : "";
+  const h = S.이행?.안내 || {};
+  $("setupSteps").innerHTML = (h.순서 || []).map(t => `<li>${esc(t)}</li>`).join("");
+  $("cmdDry").textContent = h.미리보기 || ""; $("cmdRun").textContent = h.실제이행 || "";
+  $("setupKey").textContent = h.동기화키 || "";
+  if (S.설치ID) $("setupConf").insertAdjacentHTML("beforeend", `<div class="note">이 PC 설치 ID: <code>${esc(S.설치ID)}</code> — 원본 PC 를 바꾸는 경우 운영 담당에게 이 값을 알려 주세요.</div>`);
+}
+function drawMain() {
+  const d = S.동기화, b = S.백업;
+  $("dot").className = "dot " + (d.오류 ? "err" : d.오프라인 ? "late" : "on");
+  $("conn").textContent = d.IP차단 ? "등록된 기관 WiFi 가 아님" : d.오류 ? "서버 연결 문제" : d.오프라인 ? "서버 확인이 늦어지고 있습니다" : d.모드 === "night" ? "연결됨(밤에는 5분마다)" : "서버와 연결됨";
+  $("tPoll").textContent = ago(d.마지막poll); $("tPush").textContent = ago(d.마지막push); $("tBackup").textContent = ago(b.시각);
+  $("nUnacked").textContent = d.미확인; $("nOutbox").textContent = d.미전송;
+  const w = [];
+  /* ★ 2026-10-14 기관 접속 IP 고정 — 403 IP_NOT_ALLOWED. 일반 연결 오류와 갈라 무엇을 해야 하는지 말한다. */
+  if (d.IP차단) w.push(`<div class="note bad"><b>등록된 기관 WiFi 가 아닙니다.</b> 이 PC 의 인터넷 주소가 기관의 허용 목록에 없어 서버가 받지 않습니다.<br>이 PC 를 기관 WiFi 에 연결하거나, 기관 관리자에게 웹 <b>관리 › 보안 › 접속 IP 고정</b>에서 지금 주소를 추가해 달라고 하세요. 미전송 ${esc(d.미전송)}건은 이 PC 에 그대로 보관되고, 풀리면 저절로 올립니다(${when(d.IP차단.retryAt)} 에 다시 확인).</div>`);
+  else if (d.오류) w.push(`<div class="note bad">서버와 맞추지 못했습니다: ${esc(d.오류)}<br>인터넷 연결을 확인해 주세요. 이 화면과 엑셀은 계속 쓸 수 있고, 연결되면 저절로 올립니다.</div>`);
+  if (d.거절) w.push(`<div class="note bad">서버가 받지 않은 변경이 ${d.거절}건 있습니다(아래 [충돌·확인 필요]의 "서버 거절"). 이 PC 원본에는 남아 있지만 웹에는 반영되지 않았습니다 — 내용을 확인해 주세요.</div>`);
+  if (d.제한해제) w.push(`<div class="note">서버가 잠시 쉬어 달라고 합니다. ${when(d.제한해제)} 이후 다시 확인합니다.</div>`);
+  if (b.오래됨) w.push(`<div class="note bad">24시간 안에 만든 백업이 없습니다. [지금 백업]을 눌러 주세요.${b.오류 ? "<br>최근 백업 오류: " + esc(b.오류) : ""}</div>`);
+  else if (b.오류) w.push(`<div class="note bad">백업 오류: ${esc(b.오류)}</div>`);
+  if (S.권한경고) w.push(`<div class="note">원본 DB·백업 폴더는 이 사용자만 열 수 있게 잠가 두세요(설치 안내의 icacls 명령). <span class="muted">${esc(S.권한경고)}</span></div>`);
+  $("warns").innerHTML = w.join("");
+  $("dirExcel").textContent = S.폴더.엑셀; $("tExcel").textContent = ago(S.폴더동기화.마지막);
+  drawPlan(); drawDel(); drawConf(); drawHand(); drawRet(); drawAna(); drawInfo();
+}
+
+/* ── 폴더 동기화 ── */
+function drawPlan() {
+  const p = S.폴더동기화.계획, el = $("plan");
+  if (!p) { el.innerHTML = ""; planSel = { del: new Set(), choice: {}, id: null }; return; }
+  if (planSel.id !== p.planId) planSel = { del: new Set(), choice: {}, id: p.planId };
+  const list = (title, rows, f) => rows.length ? `<h3 style="font-size:15px;margin:12px 0 2px">${title} (${rows.length})</h3><table><tbody>${rows.map(f).join("")}</tbody></table>` : "";
+  const sum = S.폴더동기화.요약 || {};
+  el.innerHTML = `<div class="note ok">엑셀에서 고친 내용이 있습니다 — 추가 ${sum.adds || 0} · 변경 ${sum.changes || 0} · 삭제 후보 ${sum.deletes || 0} · 명단에서 빠짐 ${sum.rosterDrops || 0} · 확인할 칸 ${sum.webChanged || 0}<br>확인한 뒤 [반영]을 눌러 주세요. 누르기 전에는 아무것도 바뀌지 않습니다.</div>`
+    + (p.snapshotMissing ? `<div class="note bad">이 엑셀 파일을 만들 때의 기록이 없어, 그 뒤 웹에서 바뀐 칸을 가려낼 수 없습니다.<br><label class="ch"><input type="checkbox" id="acceptFile" ${planSel.accept ? "checked" : ""}> 파일 내용을 그대로 믿고 반영합니다</label></div>` : "")
+    + list("새 수업", p.clsNew, c => `<tr><td>${esc(c.name)}</td><td>${esc(c.day)} ${esc(c.time)}</td><td>참여자 ${c.members}명</td></tr>`)
+    + list("수업 정보 변경", p.clsUpd, u => `<tr><td>${esc(u.name)}</td><td>${u.diffs.map(esc).join("<br>")}</td></tr>`)
+    + list("명단에 추가", p.memAdd, m => `<tr><td>${esc(m.className)}</td><td>${esc(m.name)} ${m.memberNo ? "(" + esc(m.memberNo) + ")" : "(새 번호)"}</td></tr>`)
+    + list("이름 변경", p.memRen, m => `<tr><td>${esc(m.memberNo)}</td><td>${esc(m.from)} → ${esc(m.to)}</td></tr>`)
+    + list("명단에서 빠짐(기록은 남습니다)", p.memDel, m => `<tr><td>${esc(m.className)}</td><td>${esc(m.name)} (${esc(m.memberNo)})</td></tr>`)
+    + list("출결 변경", p.att, a => `<tr><td>${esc(a.className)}</td><td>${esc(a.date)}</td><td>${esc(a.name)}</td><td>${esc(a.from || "미체크")} → ${esc(a.to || "미체크")}</td></tr>`)
+    + list("수업 종료 후보 — 체크한 것만 종료합니다", p.clsDel, c => `<tr><td><label class="ch"><input type="checkbox" data-del="${esc(c.id)}" ${planSel.del.has(c.id) ? "checked" : ""}> ${esc(c.name)} 종료</label></td></tr>`)
+    + list("엑셀을 만든 뒤 웹에서 바뀐 칸 · 번호 정정 의심 — 기본은 지금 원본 값 유지", p.webChanged, w => `<tr><td>${esc(w.label)}</td><td>
+        <label class="ch"><input type="radio" name="wc-${esc(w.key)}" data-wc="${esc(w.key)}" value="store" ${planSel.choice[w.key] !== "file" ? "checked" : ""}> 원본 유지: ${esc(w.storeValue)}</label><br>
+        <label class="ch"><input type="radio" name="wc-${esc(w.key)}" data-wc="${esc(w.key)}" value="file" ${planSel.choice[w.key] === "file" ? "checked" : ""}> 엑셀 값: ${esc(w.fileValue)}</label></td></tr>`)
+    + (p.bad.length ? `<div class="note">읽지 못한 줄 ${p.bad.length}개는 건너뜁니다:<br>${p.bad.slice(0, 10).map(esc).join("<br>")}</div>` : "")
+    + `<div class="row"><button class="pri" id="bApply">반영</button><button id="bDiscard">취소</button></div>`;
+  if ($("acceptFile")) $("acceptFile").onchange = e => { planSel.accept = e.target.checked; };
+  el.querySelectorAll("[data-del]").forEach(x => x.onchange = () => x.checked ? planSel.del.add(x.dataset.del) : planSel.del.delete(x.dataset.del));
+  el.querySelectorAll("[data-wc]").forEach(x => x.onchange = () => { planSel.choice[x.dataset.wc] = x.value; });
+  $("bApply").onclick = () => run($("bApply"), async () => {
+    if (planSel.del.size && !confirm(`수업 ${planSel.del.size}개를 종료합니다. 출결 기록은 남습니다. 계속할까요?`)) return;
+    const r = await call("/api/folder-sync/apply", { planId: p.planId, deleteIds: [...planSel.del], choices: planSel.choice, acceptFileAsTruth: !!planSel.accept });
+    $("folderMsg").innerHTML = r.ok ? `<div class="note ok">반영했습니다. 엑셀 파일을 원본에서 다시 만들었습니다.</div>`
+      : `<div class="note bad">원본에는 반영했지만 엑셀 파일을 다시 만들지 못했습니다: ${esc(r.regenerateError?.message)}<br>엑셀을 닫고 [반영]을 한 번 더 눌러 주세요.</div>`;
+  });
+  $("bDiscard").onclick = () => run($("bDiscard"), () => call("/api/folder-sync/discard"));
+}
+$("bFolder").onclick = () => run($("bFolder"), async () => {
+  $("folderMsg").innerHTML = "";
+  try {
+    const r = await call("/api/folder-sync", {});
+    $("folderMsg").innerHTML = (r.계획 ? "" : `<div class="note ok">엑셀 폴더에 고친 내용이 없어, 원본에서 파일을 새로 만들었습니다.${r.첫동기화 ? " (처음 만든 파일입니다)" : ""}</div>`)
+      + (r.올림경고 ? `<div class="note bad">${esc(r.올림경고)}</div>` : "");
+  } catch (e) {
+    $("folderMsg").innerHTML = `<div class="note bad">${esc(e.code === "FILE_LOCKED" ? "엑셀 파일을 닫고 다시 눌러 주세요." : e.message)}</div>`;
+  }
+});
+
+/* ── 삭제 대기 ── */
+function drawDel() {
+  const L = S.삭제대기, el = $("delBody");
+  show($("cardDel"), L.length > 0);
+  if (!L.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="note">서버에서 지워진 지난 날짜 출결 ${L.length}건이 이 PC 의 원본에 남아 있습니다. 이 PC 에서도 정말 삭제하시겠습니까?${S.삭제대기미룸 ? `<br><span class="muted">${when(S.삭제대기미룸)}에 [나중에]를 눌렀습니다.</span>` : ""}</div>
+    <table><thead><tr><th>날짜</th><th>수업</th><th>이름(번호)</th><th>PC 원본 출결</th></tr></thead><tbody>${L.map(x => `<tr><td>${esc(x.날짜)}</td><td>${esc(x.수업명)}</td><td>${esc(x.이름)} (${esc(x.회원번호)})</td><td>${esc(x.상태 || "-")}</td></tr>`).join("")}</tbody></table>
+    <div class="row"><button class="bad" id="bDelYes">이 PC에서 삭제</button><button class="pri" id="bDelKeep">유지 — 서버에 되살림</button><button id="bDelLater">나중에</button></div>`;
+  const keys = L.map(x => x.키);
+  $("bDelYes").onclick = () => run($("bDelYes"), async () => { if (!confirm(`${keys.length}건을 이 PC 원본에서도 지웁니다. 계속할까요?`)) return; await call("/api/pending-deletes/decide", { 키들: keys, 결정: "delete" }); toast("이 PC 에서도 지웠습니다."); });
+  $("bDelKeep").onclick = () => run($("bDelKeep"), async () => { await call("/api/pending-deletes/decide", { 키들: keys, 결정: "keep" }); toast("유지합니다. 서버에 다시 올렸습니다."); });
+  $("bDelLater").onclick = () => run($("bDelLater"), () => call("/api/pending-deletes/later"));
+}
+
+/* ── 충돌 ── */
+function drawConf() {
+  const L = S.충돌, el = $("confBody");
+  show($("cardConf"), L.length > 0);
+  if (!L.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="muted">같은 칸을 이 PC 와 웹에서 다르게 고친 경우입니다. 기본은 PC 값입니다(최근 30일). [웹 값으로] 를 누르면 이 PC 원본에 웹 값을 넣고 서버에도 다시 올립니다.</div>
+    <table><thead><tr><th>언제</th><th>누구·어디</th><th>항목</th><th>PC 값</th><th>웹 값</th><th>선택</th></tr></thead><tbody>${L.map(c => `<tr>
+      <td>${esc(when(c.시각))}</td><td>${esc(c.이름)} (${esc(c.회원번호)})<br><span class="muted">${esc(c.수업명)} ${esc(c.날짜)}</span></td><td>${esc(fieldName(c.항목))}</td>
+      <td>${esc(val(c.PC값))}</td><td>${esc(val(c.웹값))}</td>
+      <td>${c.열림 ? '<span class="pill bad">확인 필요</span><br>' : `<span class="pill">${c.선택 === "web" ? "웹 값" : "PC 값"}</span><br>`}
+        ${c.선택 === "web" ? "" : c.항목 === "push.rejected" ? `<button data-cid="${c.id}" data-ch="pc">확인함</button>` : `<button data-cid="${c.id}" data-ch="pc">PC 값 유지</button> <button data-cid="${c.id}" data-ch="web">웹 값으로</button>`}</td></tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll("[data-cid]").forEach(x => x.onclick = () => run(x, async () => {
+    const r = await call("/api/conflicts/resolve", { id: Number(x.dataset.cid), 선택: x.dataset.ch });
+    toast(x.dataset.ch === "web" ? (r.이미 ? "이미 웹 값으로 바꾼 항목입니다." : "웹 값을 이 PC 원본에 넣었습니다. 서버에도 다시 올립니다.") : "PC 값을 유지합니다.");
+  }));
+}
+
+/* ── 수업 종료 이관 ── */
+function drawHand() {
+  const L = S.이관, el = $("handBody");
+  show($("cardHand"), L.length > 0);
+  if (!L.length) { el.innerHTML = ""; return; }
+  const label = s => ({ pending: "받는 중", received: "확인 보내는 중", mismatch: "건수가 맞지 않음", acked: "완료", done: "완료" }[s] || s);
+  el.innerHTML = `<table><thead><tr><th>수업</th><th>상태</th><th>요청</th><th></th></tr></thead><tbody>${L.map(h => `<tr><td>${esc(h.수업명)}</td>
+    <td><span class="pill ${h.상태 === "mismatch" ? "bad" : ["acked", "done"].includes(h.상태) ? "ok" : ""}">${esc(label(h.상태))}</span>${h.최근?.error ? `<br><span class="muted">${esc(h.최근.error)}</span>` : ""}${h.최근?.reason ? `<br><span class="muted">${esc(typeof h.최근.reason === "string" ? h.최근.reason : JSON.stringify(h.최근.reason))}</span>` : ""}</td>
+    <td>${esc(when(h.요청))}</td><td>${h.상태 === "mismatch" ? `<button data-hid="${esc(h.classId)}">다시 시도</button>` : ""}</td></tr>`).join("")}</tbody></table>
+    <div class="muted">"건수가 맞지 않음"이면 서버는 그 수업을 지우지 않고 기다립니다. [다시 시도]를 눌러 주세요.</div>`
+    + L.filter(h => (h.미확정 || []).length).map(h => `<div class="note bad" style="margin-top:8px">${esc(h.수업명)} — PC 에서 고친 ${h.미확정.length}칸이 서버에 반영되지 않았습니다. 칸마다 골라 주세요. 다 고르면 이관을 저절로 다시 합니다.</div>
+      <table><thead><tr><th>누구·언제</th><th>항목</th><th>PC 값</th><th>서버 값</th><th></th></tr></thead><tbody>${h.미확정.map(u => `<tr>
+        <td>${esc(u.이름)} (${esc(u.회원번호)})<br><span class="muted">${esc(u.날짜)}</span></td><td>${esc(u.종류)}</td><td>${esc(u.PC값 ?? "(지움)")}</td><td>${esc(u.서버값 ?? "(빈칸)")}</td>
+        <td><button data-uc="${esc(h.classId)}" data-uk="${esc(u.키)}" data-ch="pc">PC 값을 다시 올리기</button> <button data-uc="${esc(h.classId)}" data-uk="${esc(u.키)}" data-ch="server">서버 값 받기</button></td></tr>`).join("")}</tbody></table>`).join("");
+  el.querySelectorAll("[data-hid]").forEach(x => x.onclick = () => run(x, () => call("/api/handover/retry", { classId: x.dataset.hid })));
+  el.querySelectorAll("[data-uk]").forEach(x => x.onclick = () => run(x, async () => {
+    const r = await call("/api/handover/unsynced", { classId: x.dataset.uc, key: x.dataset.uk, 선택: x.dataset.ch });
+    toast(x.dataset.ch === "pc" ? "PC 값을 다시 올렸습니다." : "서버 값으로 맞췄습니다(기록을 남겼습니다).");
+    if (!r.남은칸) toast(r.이관 === "acked" ? "남은 칸이 없어 이관을 마쳤습니다." : "남은 칸이 없어 이관을 다시 했습니다 — 상태를 확인해 주세요.");
+  }));
+}
+
+/* ── 학기 정리 ── */
+const cnt = c => !c ? "-" : [c.attendance != null ? "출결 " + c.attendance : "", c.notices ? "결석계 " + c.notices : "", c.enrollmentsInactive ? "퇴록 " + c.enrollmentsInactive : ""].filter(Boolean).join(" · ") || "0";
+function drawRet() {
+  const R = S.정리, el = $("retBody");
+  let h = "";
+  if (R.오류) h += `<div class="note bad">대조하지 못했습니다: ${esc(R.오류)}</div>`;
+  if (R.거절) h += `<div class="note bad">서버가 정리를 받지 않았습니다(${esc(R.거절.code)}). [서버 제안 대조]를 다시 눌러 주세요.</div>`;
+  if (R.없음 && !R.제안) h += `<div class="note ok">서버에서 지울 지난 기록이 없습니다.</div>`;
+  if (R.제안) {
+    const P = R.제안, tot = P.묶음.reduce((a, b) => a + (b.서버?.attendance || 0), 0);
+    h += `<div class="note ${P.일치 ? "ok" : "bad"}">${P.일치 ? `서버 제안과 이 PC 원본이 일치합니다. 지난 기록 출결 ${tot}건을 서버에서 지울 수 있습니다.` : "대조 불일치 — 서버 기록과 이 PC 원본이 다릅니다. 정리하지 않습니다."}<br><span class="muted">대조 ${esc(when(P.대조시각))}</span></div>
+      <table><thead><tr><th>수업</th><th>달</th><th>서버 건수</th><th>PC 건수</th><th>대조</th></tr></thead><tbody>${P.묶음.map(b => `<tr><td>${esc(b.수업명)}</td><td>${esc(b.월 || "명단")}</td><td>${esc(cnt(b.서버))}</td><td>${esc(cnt(b.PC))}</td><td>${b.일치 ? '<span class="pill ok">일치</span>' : '<span class="pill bad">다름</span>'}</td></tr>`).join("")}</tbody></table>`;
+  }
+  if (R.제안 && R.막힘.length) h += `<div class="note">지금은 정리할 수 없습니다:<br>${R.막힘.map(x => "· " + esc(x)).join("<br>")}</div>` + (R.백업필요 ? `<div class="row"><button id="bRetBackup">지금 백업</button></div>` : "");
+  if (R.제안) h += `<div class="row"><button class="bad" id="bRetGo" ${R.가능 ? "" : "disabled"}>확인 후 정리</button></div>`;
+  el.innerHTML = h;
+  if ($("bRetBackup")) $("bRetBackup").onclick = () => run($("bRetBackup"), async () => { await call("/api/backup/now"); toast("백업했습니다."); });
+  if ($("bRetGo")) $("bRetGo").onclick = () => run($("bRetGo"), async () => {
+    if (!confirm("지난 학기 기록을 서버에서 지웁니다.\nPC 원본에는 그대로 남습니다. 서버에서는 되돌릴 수 없습니다.\n계속할까요?")) return;
+    const r = await call("/api/retention/confirm", { proposalId: R.제안.proposalId });
+    toast(`서버에서 정리했습니다. (${r.counts?.attendance ?? 0}건)`);
+  });
+}
+$("bRetCheck").onclick = () => run($("bRetCheck"), () => call("/api/retention/check"));
+
+/* ── 분석·정보 ── */
+function drawAna() {
+  const a = S.분석;
+  $("anaBody").innerHTML = `최근 결과: ${esc(a.최근달 || "없음")}${a.받은시각 ? " (" + esc(when(a.받은시각)) + " 받음)" : ""} · 매달 1일 오전 9시에 지난달 지표를 저절로 올립니다(PC 가 켜져 있을 때, 놓치면 다음에 켤 때).`
+    + (a.진행중 ? "<br>지금 올리는 중입니다." : "") + (a.오류 ? `<br><span style="color:var(--bad)">최근 오류: ${esc(a.오류)}</span>` : "");
+}
+$("bAna").onclick = () => run($("bAna"), async () => { const r = await call("/api/analysis/submit", {}); toast(`${r.month || "지난달"} 지표를 올렸습니다.`); });
+function drawInfo() {
+  const rows = [["원본 DB", S.폴더.db], ["백업 폴더", S.폴더.백업], ["엑셀 폴더", S.폴더.엑셀], ["기관 웹", S.기관주소], ["초기 이행", when(S.이행.시각)],
+    ["받은 사건", `${S.동기화.반영.applied}건 반영 · 웹 조회 대신 답 ${S.동기화.대행답}건`], ["마지막 확인(ack)", when(S.동기화.마지막ack)], ["이 PC 설치 ID", S.설치ID || "-"]];
+  $("infoBody").innerHTML = rows.map(([k, v]) => `<tr><th style="width:150px">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  $("code").textContent = S.연결코드;
+}
+$("bCode").onclick = () => $("code").classList.toggle("hide");
+$("bInstall").onclick = async () => {
+  const v = S && S.설치ID; if (!v) return toast("설치 ID 가 아직 없습니다.");
+  try { await navigator.clipboard.writeText(v); toast("설치 ID 를 복사했습니다: " + v); }
+  catch { toast("복사하지 못했습니다 — 위 표의 설치 ID 를 직접 옮겨 적어 주세요: " + v); }
+};
+$("bSync").onclick = () => run($("bSync"), async () => { const r = await call("/api/sync"); toast(`서버와 맞췄습니다. 새로 받은 것 ${r.받은사건}건.`); });
+$("bBackup").onclick = () => run($("bBackup"), async () => { await call("/api/backup/now"); toast("백업했습니다."); });
+/* R3 — 정상 종료(종료 코드 0 → 숨김 시작기가 다시 띄우지 않는다). */
+/* R6 — 이행 전 화면(#setup)에도 같은 끄기(이행은 프로그램이 꺼져 있어야 한다). 같은 확인창·같은 /api/shutdown. */
+function shutdownClick(btn, question, done) {
+  if (!confirm(question)) return;
+  run(btn, async () => { await call("/api/shutdown"); toast(done); });
+}
+$("bShutdown").onclick = () => shutdownClick($("bShutdown"),
+  "PC 원본 프로그램을 끌까요?\n끄는 동안에는 웹에서 저장한 출결이 이 PC 로 내려오지 않습니다(다시 켜면 이어 받습니다).",
+  "끄는 중입니다 — 백업을 마치고 닫힙니다. 이 창은 닫아도 됩니다.");
+/* U3 — 준비 전 화면은 아직 동기화를 하지 않는다(받을 출결이 없다). 이 화면에서 끄는 이유는 초기 이행 — 그 말로 묻는다. */
+$("bShutdownSetup").onclick = () => shutdownClick($("bShutdownSetup"),
+  "초기 이행을 하려고 이 프로그램을 끌까요?\n이행 명령은 프로그램이 꺼진 뒤에 PowerShell 에서 실행합니다(위 ③ 미리 보기 → ④ 실제 이행).",
+  "끄는 중입니다 — 다 꺼지면 PowerShell 에서 위 ③ 미리 보기 명령부터 실행하십시오.");
+load(); setInterval(() => { if (!busy) load(); }, 10000);
+</script>
+</body>
+</html>

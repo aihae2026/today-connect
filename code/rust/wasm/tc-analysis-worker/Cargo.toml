@@ -1,0 +1,17 @@
+[package]
+name = "tc-analysis-worker"
+description = "오늘의연결 분석 워커(backend-base/analysis-worker/src/{index,contract}.js)의 Rust(workers-rs) 판"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = "=0.8.7"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+futures-util = { version = "0.3", default-features = false }

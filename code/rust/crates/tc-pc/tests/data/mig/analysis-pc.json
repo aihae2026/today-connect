@@ -1,0 +1,994 @@
+{
+ "day": "2026-10-13",
+ "dataset": {},
+ "cases": [
+  {
+   "opts": {},
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {},
+   "periodDays": 112,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":112,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":5,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {},
+   "periodDays": 168,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":168,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":5,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "noActions": true
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-11\",\"lastContactBy\":\"staff@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "noWindow": true
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": []
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":false,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "extraPlanned": true
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-03",
+      "cancelled": false
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":10,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":2,\"consecutive\":0},\"recent\":{\"expected\":6,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":2,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "round9": "결석"
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":5,\"excused\":0,\"unknown\":0,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":5,\"absentClasses\":1,\"lastAbsence\":\"2026-10-13\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":1,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":1,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "lateContactByName": true
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-13\",\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  },
+  {
+   "opts": {
+    "endedClass": true
+   },
+   "periodDays": 56,
+   "context": {
+    "ok": true,
+    "asOf": "2026-10-13",
+    "termId": "t1",
+    "termStart": "2026-07-05",
+    "allowedPeriods": [
+     56,
+     112,
+     168
+    ],
+    "expectedSessions": [
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-25",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-26",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-27",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-08-28",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-09",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-10",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-11",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-12",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M002",
+      "classId": "c1",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M004",
+      "classId": "c2",
+      "sessionDate": "2026-10-13",
+      "cancelled": false
+     },
+     {
+      "memberNo": "M001",
+      "classId": "c1",
+      "sessionDate": "2026-10-01",
+      "cancelled": true
+     }
+    ],
+    "scheduleWindows": [
+     {
+      "memberNo": "M001",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     },
+     {
+      "memberNo": "M002",
+      "startDate": "2026-04-29",
+      "endDate": "2026-10-13"
+     }
+    ]
+   },
+   "text": "{\"institutionName\":\"시험기관\",\"asOf\":\"2026-10-13\",\"periodDays\":56,\"items\":[{\"memberNo\":\"M001\",\"metrics\":{\"present\":1,\"absent\":4,\"excused\":0,\"unknown\":1,\"previousPresent\":4,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":1,\"lastAbsence\":\"2026-10-12\",\"lastContact\":\"2026-10-12\",\"lastContactBy\":\"adm@test-yh.or.kr\",\"days\":{\"confirmed\":true,\"all\":{\"expected\":9,\"present\":5,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"recent\":{\"expected\":5,\"present\":1,\"absent\":4,\"partial\":0,\"excused\":0,\"unknown\":1,\"consecutive\":0},\"previous\":{\"expected\":4,\"present\":4,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M002\",\"metrics\":{\"present\":1,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":true,\"all\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":1,\"present\":1,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}},{\"memberNo\":\"M004\",\"metrics\":{\"present\":0,\"absent\":0,\"excused\":0,\"unknown\":0,\"previousPresent\":0,\"previousAbsent\":0,\"consecutive\":0,\"absentClasses\":0,\"lastAbsence\":null,\"lastContact\":null,\"lastContactBy\":null,\"days\":{\"confirmed\":false,\"all\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"recent\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0},\"previous\":{\"expected\":0,\"present\":0,\"absent\":0,\"partial\":0,\"excused\":0,\"unknown\":0,\"consecutive\":0}}}}]}",
+   "undated": 0
+  }
+ ]
+}

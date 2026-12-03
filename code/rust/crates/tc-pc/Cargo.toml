@@ -1,0 +1,38 @@
+[package]
+name = "tc-pc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+tokio = { workspace = true }
+axum = { workspace = true }
+reqwest = { workspace = true }
+rusqlite = { workspace = true, features = ["bundled", "backup"] }
+serde = { workspace = true }
+# JS 객체의 키 순서(삽입 순서)를 지키기 위해 preserve_order 가 필요하다.
+serde_json = { workspace = true, features = ["preserve_order"] }
+aes-gcm = { workspace = true }
+sha2 = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+calamine = "0.31"
+rust_xlsxwriter = "0.92"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+url = "2"
+rust-embed = { workspace = true }
+hostname = "0.4"
+tempfile = "3"
+csv = { workspace = true }
+encoding_rs = "0.8"
+regex = "1"
+futures-util = "0.3"
+icu_collator = "2.4.0"
+icu_locale_core = "2.4.0"
+
+[dev-dependencies]
+tempfile = "3"

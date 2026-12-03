@@ -1,0 +1,69 @@
+[
+ {
+  "name": "onedrive-biz",
+  "fn": "클라우드동기화폴더",
+  "input": "C:\\Users\\a\\OneDrive - 가짜복지관\\자료",
+  "output": {
+   "이름": "OneDrive",
+   "업무용": true,
+   "기관": "가짜복지관"
+  }
+ },
+ {
+  "name": "onedrive-personal",
+  "fn": "클라우드동기화폴더",
+  "input": "C:/Users/a/OneDrive/자료",
+  "output": {
+   "이름": "OneDrive",
+   "업무용": false
+  }
+ },
+ {
+  "name": "dropbox",
+  "fn": "클라우드동기화폴더",
+  "input": "/Users/a/Dropbox/x",
+  "output": {
+   "이름": "Dropbox",
+   "업무용": null
+  }
+ },
+ {
+  "name": "gdrive",
+  "fn": "클라우드동기화폴더",
+  "input": "G:\\내 드라이브\\x",
+  "output": {
+   "이름": "Google 드라이브",
+   "업무용": null
+  }
+ },
+ {
+  "name": "icloud",
+  "fn": "클라우드동기화폴더",
+  "input": "/Users/a/iCloud Drive/x",
+  "output": {
+   "이름": "iCloud Drive",
+   "업무용": false
+  }
+ },
+ {
+  "name": "mybox",
+  "fn": "클라우드동기화폴더",
+  "input": "D:\\NAVER MYBOX\\x",
+  "output": {
+   "이름": "네이버 MYBOX",
+   "업무용": null
+  }
+ },
+ {
+  "name": "plain",
+  "fn": "클라우드동기화폴더",
+  "input": "C:\\오늘의연결\\자료",
+  "output": null
+ },
+ {
+  "name": "empty",
+  "fn": "클라우드동기화폴더",
+  "input": "",
+  "output": null
+ }
+]

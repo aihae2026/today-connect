@@ -1,0 +1,34 @@
+{
+  "//": "예시 설정. config/deploy.json 으로 복사해 자기 값으로 채운다(docs/self-hosting.md). 비밀값은 넣지 않는다 — wrangler secret put.",
+  "web": {
+    "//appOrigin": "화면(Pages)이 뜨는 공개 주소. 각 OAuth 제공자 콘솔에 등록한 원본과 같아야 한다.",
+    "appOrigin": "https://app.example.org",
+    "//apiBase": "배포한 Worker API 주소(workers.dev 또는 커스텀 도메인).",
+    "apiBase": "https://api.example.org",
+    "//clientIds": "OAuth 공개 client ID(비밀 아님). 빈 문자열이면 그 제공자 버튼이 꺼진다. 서버 [vars] 의 ENTRA_/GOOGLE_/NAVER_CLIENT_ID 도 이 값으로 생성된다.",
+    "clientIds": { "ms": "", "google": "", "naver": "" },
+    "//devDomain": "개발자 모드 계정의 이메일 도메인 — 서버 DEV_EMAIL_DOMAIN 도 이 값.",
+    "devDomain": "dev.example.org",
+    "//pagesDevOrigin": "선택. Pages 기본 주소(배포 확인 스크립트가 참고로 읽는다).",
+    "pagesDevOrigin": ""
+  },
+  "//tenants": "기관마다 하나. slug = 접속 주소(/slug), 바인딩 이름은 DB_<slug 대문자, 하이픈은 밑줄>. ui=true 면 그 주소에 기관 화면 꾸밈(노트 표지 등)을 적용한다. d1 은 npx wrangler d1 create 결과.",
+  "tenants": [
+    { "slug": "demo", "ui": true, "d1": { "name": "todaysconnection-demo", "id": "00000000-0000-0000-0000-000000000001" } }
+  ],
+  "worker": {
+    "name": "todaysconnection-worker",
+    "analysisService": "todaysconnection-analysis",
+    "control": { "name": "todaysconnection-control", "id": "00000000-0000-0000-0000-000000000000" },
+    "//rateLimitNamespaceId": "강사 코드 대입 방어 속도 제한 namespace_id — 계정 안에서 겹치지 않는 번호.",
+    "rateLimitNamespaceId": "1001",
+    "vars": {
+      "//VAPID_PUBLIC_KEY": "node backend-base/worker/scripts/gen-vapid.mjs 로 만든 공개키(비밀키는 wrangler secret put VAPID_PRIVATE_JWK).",
+      "VAPID_PUBLIC_KEY": "",
+      "VAPID_SUBJECT": "mailto:ops@example.org",
+      "DEV_ENTRA_TENANT_ID": "00000000-0000-0000-0000-000000000000",
+      "DEV_RESERVED_DOMAINS": "",
+      "CORS_ALLOWED_ORIGINS": "http://localhost:8787,https://app.example.org"
+    }
+  }
+}

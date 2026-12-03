@@ -1,0 +1,53 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 일회성 이행 (2026-09-17) — institutions.app_ratio 컬럼을 붙인다.
+--
+-- 왜: 앱이 넓은 모니터에서 화면 끝까지 가로로 늘어졌다. 이 앱의 모양은 "노트" 인데,
+--     1920px 짜리 모니터에서 노트가 가로로 벌어지면 한 줄이 너무 길어져 눈이 줄을 잃는다.
+--     그래서 **세로로 긴 노트 비율**(기본 세로 5 : 가로 3)로 폭 상한을 걸고 가운데 세운다.
+--     다만 기관마다 쓰는 화면이 달라(관리자는 표를 보고, 강사는 출석부만 본다) 그 비율을
+--     **기관 관리자가 고르게** 한다 — 그 값이 이 칸이다.
+--
+-- ★ 값은 **세로:가로** 순서로 읽는다. '5:3' 이면 세로가 5, 가로가 3이다
+--   (CSS 는 반대로 가로/세로 = 0.6 을 쓴다 — deploy/index.html 의 APP_RATIO_WH).
+--   'none' 은 "상한 없음" 이고, 그때 화면은 이 기능이 생기기 전과 완전히 같다.
+--
+-- ★ 왜 기관 DB(DB_YH·DB_DEMO)가 아니라 컨트롤 DB 인가:
+--   text_size · sync_keys · institution_sms 와 같은 사정이다 — 참여자에 관한 값이 아니라
+--   "이 기관은 화면을 어떤 모양으로 보는 기관인가" 라는 **신원에 붙는 설정**이고,
+--   기관 정보는 이미 로그인 응답(publicInstitution)·공개 응답(openInstitution)으로
+--   내려가므로 새 API 도 새 조회도 필요 없다. 기관 DB 는 참여자·출결 전용으로 남긴다(D31).
+--
+-- ★ ALTER TABLE ADD COLUMN 은 **두 번 걸면 죽는다**("duplicate column name: app_ratio").
+--   SQLite 에는 ADD COLUMN 에 IF NOT EXISTS 가 없다 — 그래서 이 파일은 **1회성**이다.
+--   재적용이 안전한 schema-control.sql(전부 CREATE … IF NOT EXISTS)과 갈라 둔 이유가 그것이다.
+--   같은 폴더의 migrate-control-add-slug.sql · migrate-control-add-text-size.sql 과 같은 사정이다.
+--   새로 만드는 컨트롤 DB 는 schema-control.sql 만 걸면 이 컬럼까지 함께 생기므로 이 파일이 필요 없다.
+--
+-- ⚠️⚠️ **여기가 text_size 이행과 정반대인 지점이다 — 반드시 읽을 것.**
+--   migrate-control-add-text-size.sql 은 DEFAULT 'normal' 이었고, 'normal' 은 곧 그때까지의
+--   화면이었다. 그래서 그 파일에는 "이 이행만으로는 어느 기관의 화면도 달라지지 않는다" 고
+--   적혀 있다.
+--   이 파일은 **다르다.** DEFAULT 는 '5:3' 인데 지금 화면에는 비율 상한이라는 것이 아예 없다.
+--   즉 **이 이행을 거는 순간(그리고 새 워커·새 화면이 배포된 뒤) yh · demo 두 기관의 화면이
+--   실제로 좁아진다.** 1080px 높이 모니터에서 본문 폭이 화면 전체 → 648px 로 바뀐다.
+--   되돌리는 방법은 두 가지다:
+--     ① 관리자가 관리 설정 › 기관 정보에서 "제한 없음" 을 고른다(권장 · 사람이 바로 할 수 있다)
+--     ② 담당 개발자가 값을 직접 되돌린다:
+--        npx wrangler d1 execute CONTROL --remote --command="UPDATE institutions SET app_ratio='none'"
+--   그러니 **이행을 걸기 전에 두 기관 담당자에게 화면이 좁아진다는 것을 먼저 알릴 것.**
+--
+--   (배포 순서는 조여도 되고 안 조여도 된다. 칸이 아직 없는 컨트롤 DB 에서도 워커는
+--    control.js 의 탐침으로 '5:3' 으로 곱게 퇴행하므로 로그인은 막히지 않는다 — 다만 그 퇴행은
+--    "칸이 없어도 5:3 으로 보인다" 는 뜻이라, 화면이 좁아지는 시점은 이행이 아니라 **배포**다.
+--    반대로 이행을 먼저 걸어도 옛 워커는 이 칸을 부르지 않으므로 아무 일도 없다.)
+--
+-- 적용 (PM 터미널 · 원격 쓰기 · 딱 한 번):
+--   cd backend-base/worker
+--   npx wrangler d1 execute CONTROL --remote --file=../sql/migrate-control-add-app-ratio.sql
+--
+-- 확인:
+--   npx wrangler d1 execute CONTROL --remote --command="SELECT domain, text_size, app_ratio FROM institutions"
+-- ═══════════════════════════════════════════════════════════════════════════
+
+ALTER TABLE institutions ADD COLUMN app_ratio TEXT NOT NULL DEFAULT '5:3'
+  CHECK (app_ratio IN ('5:3','4:3','3:2','none'));

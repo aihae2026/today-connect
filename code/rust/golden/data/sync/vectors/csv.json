@@ -1,0 +1,112 @@
+[
+ {
+  "name": "write",
+  "fn": "쓰기",
+  "input": {
+   "columns": [
+    "a",
+    "b",
+    "c"
+   ],
+   "rows": [
+    {
+     "a": "plain",
+     "b": "쉼표,있음",
+     "c": "따옴표\"있음"
+    },
+    {
+     "a": "줄\n바꿈",
+     "b": "캐리지\r리턴",
+     "c": " 앞뒤 공백 "
+    },
+    {
+     "a": 0,
+     "b": true,
+     "c": false
+    },
+    {
+     "a": null,
+     "c": ""
+    },
+    {
+     "a": "=SUM(A1)",
+     "b": "+1",
+     "c": "-1"
+    },
+    {
+     "a": "세미;콜론",
+     "b": "탭\t문자",
+     "c": "#"
+    }
+   ]
+  },
+  "output": {
+   "base64": "77u/YSxiLGMNCnBsYWluLCLsibztkZws7J6I7J2MIiwi65Sw7Ji07ZGcIiLsnojsnYwiDQoi7KSECuuwlOq/iCIsIuy6kOumrOyngA3rpqzthLQiLCDslZ7rkqQg6rO167CxIA0KMCwxLA0KLCwNCj1TVU0oQTEpLCsxLC0xDQrshLjrr7g77L2c66GgLO2DrQnrrLjsnpAsIw0K",
+   "text": "﻿a,b,c\r\nplain,\"쉼표,있음\",\"따옴표\"\"있음\"\r\n\"줄\n바꿈\",\"캐리지\r리턴\", 앞뒤 공백 \r\n0,1,\r\n,,\r\n=SUM(A1),+1,-1\r\n세미;콜론,탭\t문자,#\r\n"
+  }
+ },
+ {
+  "name": "append-twice",
+  "fn": "덧붙이기×2",
+  "input": {
+   "columns": [
+    "a",
+    "b",
+    "c"
+   ],
+   "first": [
+    {
+     "a": "plain",
+     "b": "쉼표,있음",
+     "c": "따옴표\"있음"
+    }
+   ],
+   "second": [
+    {
+     "a": "줄\n바꿈",
+     "b": "캐리지\r리턴",
+     "c": " 앞뒤 공백 "
+    }
+   ]
+  },
+  "output": {
+   "base64": "77u/YSxiLGMNCnBsYWluLCLsibztkZws7J6I7J2MIiwi65Sw7Ji07ZGcIiLsnojsnYwiDQoi7KSECuuwlOq/iCIsIuy6kOumrOyngA3rpqzthLQiLCDslZ7rkqQg6rO167CxIA0K",
+   "text": "﻿a,b,c\r\nplain,\"쉼표,있음\",\"따옴표\"\"있음\"\r\n\"줄\n바꿈\",\"캐리지\r리턴\", 앞뒤 공백 \r\n"
+  }
+ },
+ {
+  "name": "header-only",
+  "fn": "쓰기",
+  "input": {
+   "columns": [
+    "a",
+    "b",
+    "c"
+   ],
+   "rows": []
+  },
+  "output": {
+   "base64": "77u/YSxiLGMNCg==",
+   "text": "﻿a,b,c\r\n"
+  }
+ },
+ {
+  "name": "read",
+  "fn": "읽기",
+  "input": {
+   "text": "﻿ a , b ,c\r\n 1 ,\"x, y\",\n\n2,\"줄\r\n바꿈\",z\r\n"
+  },
+  "output": [
+   {
+    "a": "1",
+    "b": "x, y",
+    "c": ""
+   },
+   {
+    "a": "2",
+    "b": "줄\r\n바꿈",
+    "c": "z"
+   }
+  ]
+ }
+]

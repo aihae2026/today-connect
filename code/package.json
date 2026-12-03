@@ -1,0 +1,18 @@
+{
+  "name": "todaysconnection-pwa",
+  "version": "1.1.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "개발·검증 전용 배선 파일이다(배포물이 아니다). test/ 의 UX 실브라우저 점검 하네스가 playwright 를 쓰는데, 팀이 같은 버전으로 돌릴 수 있어야 해서 여기에 고정한다. ★ Cloudflare Pages 빌드 명령은 지금도 `node scripts/build-pages.mjs` 이고 이 파일의 scripts 를 쓰지 않는다. 다만 Pages 는 루트 package.json 을 보면 빌드 때 npm install 을 자동 실행하므로(devDependencies 포함), Pages 대시보드 Settings > Variables and Secrets 에 빌드 변수 SKIP_DEPENDENCY_INSTALL=1 을 반드시 설정해 둘 것. 그러지 않으면 배포마다 playwright 브라우저(수백 MB)를 내려받다가 빌드가 느려지거나 실패한다. 이 파일에 build 스크립트를 추가하지 말 것.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "for f in test/front-*.mjs; do echo \"▶ $f\"; node \"$f\" || exit 1; done && echo \"▶ test/shell-cache-guard.mjs\" && node test/shell-cache-guard.mjs && echo \"▶ test/version-consistency-test.mjs\" && node test/version-consistency-test.mjs && echo \"▶ test/static-server-safety-test.mjs\" && node test/static-server-safety-test.mjs",
+    "ux": "UX_OUT=\"${UX_OUT:-../ux-out/$(date +%Y-%m-%d)}\" node test/ux-persona-harness.mjs",
+    "ux:browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

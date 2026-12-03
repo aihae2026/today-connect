@@ -1,0 +1,36 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 일회성 이행 — 개입 기록에 **사유 코드** 칸을 붙인다 (2026-09-10 PM 확정)
+--
+-- 무엇을 담나: 담당자가 확인한 결석 사유를 **코드로** 담는다. 어휘는 코치 프레임의 여섯 관점
+--   (건강 · 입원 · 가족 · 이동 · 우울·고립 · 참여곤란)이고, 복수선택이라 쉼표로 잇는다.
+--   저장 예: `건강` · `가족,이동` (VALID_REASON 순서로 정렬 — 같은 조합이 늘 같은 문자열이 된다).
+--
+-- ★ 자유 텍스트가 아니다. 화이트리스트 밖 토큰은 워커가 400 으로 거절한다
+--   (interventions.js parseReasons — 이 칸으로 들어오는 유일한 문이다). 타입이 TEXT 인 것은
+--   SQLite 에 열거형이 없기 때문이고, CHECK 를 걸지 않는 이유는 action 과 같다(어휘가 바뀔 때
+--   표 재생성을 피한다).
+-- ★ 통화 내용(메모)은 여전히 서버에 오지 않는다 — 담당자 **브라우저**에만 남는다(2026-09-10 확정).
+--   이 표에 memo·note·특이사항 칸을 더하는 것은 2026-09-08 결정을 뒤집는 일이라 PM 확정이 먼저다.
+--
+-- ⚠️ **두 번 걸면 죽는다** — ALTER TABLE ADD COLUMN 은 IF NOT EXISTS 를 못 쓴다.
+--   걸기 전에 컬럼이 없는지 먼저 보십시오:
+--     npx wrangler d1 execute todaysconnection-pwa --remote --command="PRAGMA table_info(absence_interventions)"
+--   결과에 reasons 가 있으면 이 파일은 이미 걸린 것이다(다시 걸지 말 것).
+--
+-- 적용:
+--   cd backend-base/worker
+--   npx wrangler d1 execute todaysconnection-pwa --local  --file=../sql/migrate-d1-add-iv-reasons.sql   (시험)
+--   npx wrangler d1 execute todaysconnection-pwa --remote --file=../sql/migrate-d1-add-iv-reasons.sql   (라이브 · 사용자 터미널)
+--
+-- 순서: 표 → 워커 배포 → 프론트 배포. 표 없이 워커만 나가면 개입 기록 저장이 500 이다
+--   (SELECT_COLS 가 reasons 를 읽는다).
+--
+-- 걸린 뒤 확인:
+--   SELECT count(*) FROM absence_interventions;                  -- 기존 9건 불변
+--   SELECT id, action, reasons FROM absence_interventions LIMIT 5;  -- reasons 는 전부 NULL
+--
+-- 기존 9건의 조치 어휘: 연락함 5 · 대면함 2 · 보류 2. **값을 고치지 않는다** —
+--   유선연락·대면으로의 개명은 화면이 별칭으로 보여 준다(deploy/index.html IV_ALIAS).
+--   DB 값을 바꾸면 담당자 PC 의 옛 CSV 와 어긋난다.
+-- ═══════════════════════════════════════════════════════════════════════════
+ALTER TABLE absence_interventions ADD COLUMN reasons TEXT NULL;

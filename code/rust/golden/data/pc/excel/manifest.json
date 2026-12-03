@@ -1,0 +1,57 @@
+{
+ "input": {
+  "today": "2026-09-16",
+  "now": "2026-09-16T01:00:00.000Z",
+  "institution": "가짜기관",
+  "scope": "term"
+ },
+ "result": {
+  "backupName": null,
+  "counts": {
+   "수업": 2,
+   "참여자": 3,
+   "출결": 111
+  },
+  "scopeRange": {
+   "from": "2026-01-05",
+   "to": "2026-09-16"
+  },
+  "files": [
+   "현재출석.xlsx",
+   "수업.csv",
+   "참여자.csv",
+   "출결.csv",
+   "읽어주세요.txt"
+  ]
+ },
+ "files": {
+  "수업.csv": {
+   "bytes": 169,
+   "sha256": "c0cb4c6134dd68356ca9846d0bb5377e3a32a1bcd9abe621d5fb06a8de83faab",
+   "bom": true,
+   "crlf": true
+  },
+  "참여자.csv": {
+   "bytes": 163,
+   "sha256": "95108e34bf0867b42927aecc1c1deb2c0a69bb275c45132cab2a8a86efaaf1bf",
+   "bom": true,
+   "crlf": true
+  },
+  "출결.csv": {
+   "bytes": 6709,
+   "sha256": "526d6248dfcae08c8f2289f4536b03da961138daf8e78fcfeb7f9a9b21be372d",
+   "bom": true,
+   "crlf": true
+  },
+  "읽어주세요.txt": {
+   "bytes": 2059,
+   "sha256": "55a65175fbc5361c25a3d13d8ace60b8e0f458453004f29175ddae2346bd2c02",
+   "bom": true,
+   "crlf": true
+  },
+  "현재출석.xlsx": {
+   "bytes": 54603,
+   "zip": true
+  }
+ }
+}

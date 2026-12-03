@@ -1,0 +1,50 @@
+오늘의연결 (Today's Connection)
+Copyright 2026 ConnectnAI
+
+This product includes software developed by ConnectnAI.
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+See the LICENSE file in the root of this repository for the full text.
+
+--------------------------------------------------------------------------------
+1. 문서·저작물 (Documentation and other written materials)
+--------------------------------------------------------------------------------
+이 저장소의 **문서**(*.md, docs/ 이하, 다이어그램, 화면 안내, 보고서 등)는
+Apache License 2.0 이 아니라 Creative Commons Attribution 4.0 International
+(CC BY 4.0) 로 제공됩니다. LICENSE-DOCS 파일을 볼 것.
+
+  Documentation in this repository is licensed under CC BY 4.0, not Apache-2.0.
+  See LICENSE-DOCS.
+
+--------------------------------------------------------------------------------
+2. 상표 (Trademarks)
+--------------------------------------------------------------------------------
+Apache License 2.0 제6조에 따라, 이 라이선스는 상표권을 부여하지 않습니다.
+"오늘의연결", "ConnectnAI" 및 이 저장소에 포함된 로고·아이콘·서비스 명칭은
+ConnectnAI 의 표지입니다. 코드를 자유롭게 포크·수정·재배포할 수 있으나,
+포크한 배포판이 ConnectnAI 가 만들었거나 승인했다고 오인될 수 있는 방식으로
+이 명칭·로고를 쓰지 말아 주십시오. 파생 배포판에는 다른 이름을 붙여 주십시오.
+
+  This license grants no trademark rights (Apache-2.0 §6). "오늘의연결",
+  "Today's Connection", "ConnectnAI", and the included logos/icons are marks of
+  ConnectnAI. Forks are welcome; please rename your distribution so it is not
+  mistaken for an official one.
+
+--------------------------------------------------------------------------------
+3. 제3자 구성요소 (Third-party components)
+--------------------------------------------------------------------------------
+이 소프트웨어는 제3자 오픈소스 구성요소를 사용합니다. 각 구성요소의 라이선스와
+저작권 고지는 THIRD-PARTY-NOTICES.md 에 정리되어 있습니다.
+
+  See THIRD-PARTY-NOTICES.md for third-party licenses and copyright notices.
+
+--------------------------------------------------------------------------------
+4. 개인정보 (Personal data)
+--------------------------------------------------------------------------------
+이 저장소에는 실제 이용자의 개인정보가 포함되어 있지 않습니다. 이 소프트웨어를
+운영하면 참여자의 개인정보(성명·연락처·출결)를 처리하게 됩니다. 배포·운영 시
+지켜야 할 사항은 docs/legal/배포-라이선스-준수.md 및 서비스 이용약관을 볼 것.
+
+  This repository contains no end-user personal data. Operating this software
+  does process personal data; see docs/legal/배포-라이선스-준수.md.

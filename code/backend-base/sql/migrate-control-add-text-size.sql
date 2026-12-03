@@ -1,0 +1,37 @@
+-- ═══════════════════════════════════════════════════════════════════════════
+-- 일회성 이행 (2026-09-16) — institutions.text_size 컬럼을 붙인다.
+--
+-- 왜: 강사 화면 큰글씨(보통 1배 · 크게 1.5배 · 아주 크게 2배 · 커밋 c7cdb57)는 지금까지
+--     **기기마다** 강사가 직접 누르는 값이었다. 태블릿이 여러 대인 기관에서는 관리자가
+--     "우리 기관은 기본이 크게" 를 한 번에 정할 방법이 없어, 기기마다 사람이 돌아다니며
+--     눌러야 했다. 그 기본값을 기관 신원에 붙는 설정으로 여기 둔다.
+--
+-- ★ 왜 기관 DB(DB_YH·DB_DEMO)가 아니라 컨트롤 DB 인가:
+--   sync_keys·institution_sms 와 같은 사정이다 — 참여자에 관한 값이 아니라 "이 기관은
+--   글씨를 얼마로 보는 기관인가" 라는 **신원에 붙는 설정**이고, 기관 정보는 이미 로그인
+--   응답(publicInstitution)으로 내려가므로 새 API 도 새 조회도 필요 없다. 기관 DB 는
+--   참여자·출결 전용으로 남긴다(D31).
+--
+-- ★ ALTER TABLE ADD COLUMN 은 **두 번 걸면 죽는다**("duplicate column name: text_size").
+--   SQLite 에는 ADD COLUMN 에 IF NOT EXISTS 가 없다 — 그래서 이 파일은 **1회성**이다.
+--   재적용이 안전한 schema-control.sql(전부 CREATE … IF NOT EXISTS)과 갈라 둔 이유가 그것이다.
+--   같은 폴더의 migrate-control-add-slug.sql · migrate-control-add-entra-tenant.sql 과 같은 사정이다.
+--   새로 만드는 컨트롤 DB 는 schema-control.sql 만 걸면 이 컬럼까지 함께 생기므로 이 파일이 필요 없다.
+--
+-- ★ DEFAULT 'normal' 이라 **기존 기관(yh · demo) 행은 자동으로 'normal' 이 된다.**
+--   'normal' 은 지금 화면의 1배, 곧 **지금 동작과 똑같다.** 이 이행 하나만으로는 어느 기관의
+--   화면도 달라지지 않는다 — 관리자가 관리 설정에서 값을 바꾸는 순간부터만 달라진다.
+--   (그래서 배포와 이행의 순서를 아주 조이지 않아도 된다. 컬럼이 아직 없는 컨트롤 DB 에서도
+--    워커는 control.js 의 탐침으로 'normal' 로 곱게 퇴행한다 — 로그인이 막히지 않는다.
+--    반대로 이행을 먼저 걸어도 옛 워커는 이 칸을 부르지 않으므로 아무 일도 없다.)
+--
+-- 적용 (PM 터미널 · 원격 쓰기 · 딱 한 번):
+--   cd backend-base/worker
+--   npx wrangler d1 execute CONTROL --remote --file=../sql/migrate-control-add-text-size.sql
+--
+-- 확인:
+--   npx wrangler d1 execute CONTROL --remote --command="SELECT domain, text_size FROM institutions"
+-- ═══════════════════════════════════════════════════════════════════════════
+
+ALTER TABLE institutions ADD COLUMN text_size TEXT NOT NULL DEFAULT 'normal'
+  CHECK (text_size IN ('normal','large','xlarge'));

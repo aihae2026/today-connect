@@ -1,0 +1,5 @@
+# Windows x64 교차 컴파일 링커 (macOS: brew install mingw-w64)
+# brew 의 /opt/homebrew/bin 이 PATH 에 없으면 절대경로로 바꿀 것:
+#   linker = "/opt/homebrew/bin/x86_64-w64-mingw32-gcc"
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"

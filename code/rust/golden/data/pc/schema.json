@@ -1,0 +1,1428 @@
+{
+ "version": 2,
+ "pragmas": "PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;",
+ "ddl": "\nCREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);\nCREATE TABLE classes(id TEXT PRIMARY KEY, name TEXT NOT NULL, term TEXT, day TEXT, recurrence TEXT, anchor_date TEXT, time TEXT,\n  start_time TEXT, end_time TEXT, place TEXT, tch TEXT, mgr TEXT, cap INTEGER,\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','ended')), ended_at TEXT, ended_by TEXT,\n  server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1);\nCREATE TABLE members(member_no TEXT PRIMARY KEY, name TEXT NOT NULL, name_broken INTEGER NOT NULL DEFAULT 0, phone TEXT, opt_out INTEGER NOT NULL DEFAULT 0,\n  server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1);\nCREATE TABLE enrollments(class_id TEXT NOT NULL REFERENCES classes(id), member_no TEXT NOT NULL REFERENCES members(member_no),\n  status TEXT NOT NULL CHECK(status IN ('active','inactive','waiting')), server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0,\n  PRIMARY KEY(class_id, member_no));\nCREATE TABLE enrollment_events(seq INTEGER PRIMARY KEY, class_id TEXT, member_no TEXT, status TEXT, effective TEXT, actor TEXT,\n  source TEXT CHECK(source IN ('web','pc','excel','bootstrap')), reason TEXT);\nCREATE TABLE attendance(class_id TEXT NOT NULL, member_no TEXT NOT NULL, session_date TEXT NOT NULL, round_no INTEGER,\n  status TEXT CHECK(status IN ('출석','결석','공결') OR status IS NULL), recorded_at TEXT, recorded_by TEXT,\n  deleted_at TEXT, deleted_by TEXT, server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0,\n  PRIMARY KEY(class_id, member_no, session_date));\nCREATE INDEX ix_att_date ON attendance(session_date);\nCREATE TABLE absence_notices(class_id TEXT, member_no TEXT, session_date TEXT, submitted_at TEXT, method TEXT, PRIMARY KEY(class_id, member_no, session_date));\nCREATE TABLE interventions(id TEXT PRIMARY KEY, class_id TEXT NOT NULL, member_no TEXT NOT NULL, session_date TEXT NOT NULL,\n  action TEXT NOT NULL, reasons TEXT, recorded_by TEXT NOT NULL, recorded_at TEXT NOT NULL, source TEXT CHECK(source IN ('web','pc','bootstrap','csv')),\n  deleted_at TEXT, deleted_by TEXT);\nCREATE INDEX ix_iv_key ON interventions(class_id, member_no, session_date);\nCREATE INDEX ix_iv_member ON interventions(member_no, recorded_at);\nCREATE TABLE memos(id INTEGER PRIMARY KEY, written_at TEXT NOT NULL, session_date TEXT, class_id TEXT, member_no TEXT, memo TEXT NOT NULL, written_by TEXT);\nCREATE TABLE analysis_actions(id TEXT PRIMARY KEY, member_no TEXT, action TEXT, recorded_by TEXT, recorded_at TEXT, result_month TEXT);\nCREATE TABLE sms_log(key TEXT PRIMARY KEY, sent_at TEXT, first_seen_at TEXT, kind TEXT);\nCREATE TABLE terms(id TEXT PRIMARY KEY, name TEXT, start_date TEXT, end_date TEXT, sort INTEGER);\nCREATE TABLE class_terms(class_id TEXT PRIMARY KEY, start_date TEXT, end_date TEXT);\nCREATE TABLE term_breaks(id INTEGER PRIMARY KEY, scope TEXT, owner_id TEXT, name TEXT, start_date TEXT, end_date TEXT, sort INTEGER);\nCREATE TABLE analysis_context(key TEXT PRIMARY KEY, value TEXT);\nCREATE TABLE analysis_inputs(month TEXT PRIMARY KEY, period_days INTEGER, input_json TEXT, submitted_at TEXT);\nCREATE TABLE analysis_results(month TEXT PRIMARY KEY, result_json TEXT, received_at TEXT);\nCREATE TABLE pc_outbox(op_id TEXT PRIMARY KEY, kind TEXT NOT NULL, key TEXT NOT NULL, payload TEXT NOT NULL, base_rev INTEGER,\n  created_at TEXT NOT NULL, pushed_at TEXT, result TEXT);\nCREATE TABLE inbox_cursor(id INTEGER PRIMARY KEY CHECK(id=1), last_seq INTEGER NOT NULL, acked_seq INTEGER NOT NULL);\nCREATE TABLE pending_deletes(key TEXT PRIMARY KEY, kind TEXT, from_seq INTEGER, seen_at TEXT, decided TEXT CHECK(decided IN ('delete','keep') OR decided IS NULL));\nCREATE TABLE conflicts(id INTEGER PRIMARY KEY, key TEXT, field TEXT, pc_value TEXT, web_value TEXT, chosen TEXT, at TEXT);\nCREATE TABLE handover_log(class_id TEXT PRIMARY KEY, requested_at TEXT, received_at TEXT, counts TEXT, hash TEXT, acked_at TEXT, status TEXT CHECK(status IN ('pending','received','acked','mismatch')));\nCREATE TABLE retention_log(run_id TEXT PRIMARY KEY, proposal_id TEXT, committed_at TEXT, counts TEXT, hashes TEXT);\nCREATE TABLE operations(id TEXT PRIMARY KEY, device TEXT, hash TEXT, result TEXT, at TEXT);\nCREATE TABLE audit(seq INTEGER PRIMARY KEY, at TEXT, actor TEXT, op TEXT, key TEXT, detail TEXT);\nCREATE TABLE backups(at TEXT PRIMARY KEY, path TEXT, ack_seq INTEGER, db_hash TEXT);\n",
+ "tables": [
+  "meta",
+  "classes",
+  "members",
+  "enrollments",
+  "enrollment_events",
+  "attendance",
+  "absence_notices",
+  "interventions",
+  "memos",
+  "analysis_actions",
+  "sms_log",
+  "terms",
+  "class_terms",
+  "term_breaks",
+  "analysis_context",
+  "analysis_inputs",
+  "analysis_results",
+  "pc_outbox",
+  "inbox_cursor",
+  "pending_deletes",
+  "conflicts",
+  "handover_log",
+  "retention_log",
+  "operations",
+  "audit",
+  "backups"
+ ],
+ "userVersion": 2,
+ "journalMode": "delete",
+ "meta": [
+  {
+   "key": "institution",
+   "value": "inst-a"
+  },
+  {
+   "key": "schema",
+   "value": "2"
+  }
+ ],
+ "inboxCursor": {
+  "id": 1,
+  "last_seq": 0,
+  "acked_seq": 0
+ },
+ "sqliteMaster": [
+  {
+   "type": "index",
+   "name": "ix_att_date",
+   "tbl_name": "attendance",
+   "sql": "CREATE INDEX ix_att_date ON attendance(session_date)"
+  },
+  {
+   "type": "index",
+   "name": "ix_iv_key",
+   "tbl_name": "interventions",
+   "sql": "CREATE INDEX ix_iv_key ON interventions(class_id, member_no, session_date)"
+  },
+  {
+   "type": "index",
+   "name": "ix_iv_member",
+   "tbl_name": "interventions",
+   "sql": "CREATE INDEX ix_iv_member ON interventions(member_no, recorded_at)"
+  },
+  {
+   "type": "table",
+   "name": "absence_notices",
+   "tbl_name": "absence_notices",
+   "sql": "CREATE TABLE absence_notices(class_id TEXT, member_no TEXT, session_date TEXT, submitted_at TEXT, method TEXT, PRIMARY KEY(class_id, member_no, session_date))"
+  },
+  {
+   "type": "table",
+   "name": "analysis_actions",
+   "tbl_name": "analysis_actions",
+   "sql": "CREATE TABLE analysis_actions(id TEXT PRIMARY KEY, member_no TEXT, action TEXT, recorded_by TEXT, recorded_at TEXT, result_month TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "analysis_context",
+   "tbl_name": "analysis_context",
+   "sql": "CREATE TABLE analysis_context(key TEXT PRIMARY KEY, value TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "analysis_inputs",
+   "tbl_name": "analysis_inputs",
+   "sql": "CREATE TABLE analysis_inputs(month TEXT PRIMARY KEY, period_days INTEGER, input_json TEXT, submitted_at TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "analysis_results",
+   "tbl_name": "analysis_results",
+   "sql": "CREATE TABLE analysis_results(month TEXT PRIMARY KEY, result_json TEXT, received_at TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "attendance",
+   "tbl_name": "attendance",
+   "sql": "CREATE TABLE attendance(class_id TEXT NOT NULL, member_no TEXT NOT NULL, session_date TEXT NOT NULL, round_no INTEGER,\n  status TEXT CHECK(status IN ('출석','결석','공결') OR status IS NULL), recorded_at TEXT, recorded_by TEXT,\n  deleted_at TEXT, deleted_by TEXT, server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0,\n  PRIMARY KEY(class_id, member_no, session_date))"
+  },
+  {
+   "type": "table",
+   "name": "audit",
+   "tbl_name": "audit",
+   "sql": "CREATE TABLE audit(seq INTEGER PRIMARY KEY, at TEXT, actor TEXT, op TEXT, key TEXT, detail TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "backups",
+   "tbl_name": "backups",
+   "sql": "CREATE TABLE backups(at TEXT PRIMARY KEY, path TEXT, ack_seq INTEGER, db_hash TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "class_terms",
+   "tbl_name": "class_terms",
+   "sql": "CREATE TABLE class_terms(class_id TEXT PRIMARY KEY, start_date TEXT, end_date TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "classes",
+   "tbl_name": "classes",
+   "sql": "CREATE TABLE classes(id TEXT PRIMARY KEY, name TEXT NOT NULL, term TEXT, day TEXT, recurrence TEXT, anchor_date TEXT, time TEXT,\n  start_time TEXT, end_time TEXT, place TEXT, tch TEXT, mgr TEXT, cap INTEGER,\n  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','ended')), ended_at TEXT, ended_by TEXT,\n  server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1)"
+  },
+  {
+   "type": "table",
+   "name": "conflicts",
+   "tbl_name": "conflicts",
+   "sql": "CREATE TABLE conflicts(id INTEGER PRIMARY KEY, key TEXT, field TEXT, pc_value TEXT, web_value TEXT, chosen TEXT, at TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "enrollment_events",
+   "tbl_name": "enrollment_events",
+   "sql": "CREATE TABLE enrollment_events(seq INTEGER PRIMARY KEY, class_id TEXT, member_no TEXT, status TEXT, effective TEXT, actor TEXT,\n  source TEXT CHECK(source IN ('web','pc','excel','bootstrap')), reason TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "enrollments",
+   "tbl_name": "enrollments",
+   "sql": "CREATE TABLE enrollments(class_id TEXT NOT NULL REFERENCES classes(id), member_no TEXT NOT NULL REFERENCES members(member_no),\n  status TEXT NOT NULL CHECK(status IN ('active','inactive','waiting')), server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0,\n  PRIMARY KEY(class_id, member_no))"
+  },
+  {
+   "type": "table",
+   "name": "handover_log",
+   "tbl_name": "handover_log",
+   "sql": "CREATE TABLE handover_log(class_id TEXT PRIMARY KEY, requested_at TEXT, received_at TEXT, counts TEXT, hash TEXT, acked_at TEXT, status TEXT CHECK(status IN ('pending','received','acked','mismatch')))"
+  },
+  {
+   "type": "table",
+   "name": "inbox_cursor",
+   "tbl_name": "inbox_cursor",
+   "sql": "CREATE TABLE inbox_cursor(id INTEGER PRIMARY KEY CHECK(id=1), last_seq INTEGER NOT NULL, acked_seq INTEGER NOT NULL)"
+  },
+  {
+   "type": "table",
+   "name": "interventions",
+   "tbl_name": "interventions",
+   "sql": "CREATE TABLE interventions(id TEXT PRIMARY KEY, class_id TEXT NOT NULL, member_no TEXT NOT NULL, session_date TEXT NOT NULL,\n  action TEXT NOT NULL, reasons TEXT, recorded_by TEXT NOT NULL, recorded_at TEXT NOT NULL, source TEXT CHECK(source IN ('web','pc','bootstrap','csv')),\n  deleted_at TEXT, deleted_by TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "members",
+   "tbl_name": "members",
+   "sql": "CREATE TABLE members(member_no TEXT PRIMARY KEY, name TEXT NOT NULL, name_broken INTEGER NOT NULL DEFAULT 0, phone TEXT, opt_out INTEGER NOT NULL DEFAULT 0,\n  server_rev INTEGER, local_rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1)"
+  },
+  {
+   "type": "table",
+   "name": "memos",
+   "tbl_name": "memos",
+   "sql": "CREATE TABLE memos(id INTEGER PRIMARY KEY, written_at TEXT NOT NULL, session_date TEXT, class_id TEXT, member_no TEXT, memo TEXT NOT NULL, written_by TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "meta",
+   "tbl_name": "meta",
+   "sql": "CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "operations",
+   "tbl_name": "operations",
+   "sql": "CREATE TABLE operations(id TEXT PRIMARY KEY, device TEXT, hash TEXT, result TEXT, at TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "pc_outbox",
+   "tbl_name": "pc_outbox",
+   "sql": "CREATE TABLE pc_outbox(op_id TEXT PRIMARY KEY, kind TEXT NOT NULL, key TEXT NOT NULL, payload TEXT NOT NULL, base_rev INTEGER,\n  created_at TEXT NOT NULL, pushed_at TEXT, result TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "pending_deletes",
+   "tbl_name": "pending_deletes",
+   "sql": "CREATE TABLE pending_deletes(key TEXT PRIMARY KEY, kind TEXT, from_seq INTEGER, seen_at TEXT, decided TEXT CHECK(decided IN ('delete','keep') OR decided IS NULL))"
+  },
+  {
+   "type": "table",
+   "name": "retention_log",
+   "tbl_name": "retention_log",
+   "sql": "CREATE TABLE retention_log(run_id TEXT PRIMARY KEY, proposal_id TEXT, committed_at TEXT, counts TEXT, hashes TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "sms_log",
+   "tbl_name": "sms_log",
+   "sql": "CREATE TABLE sms_log(key TEXT PRIMARY KEY, sent_at TEXT, first_seen_at TEXT, kind TEXT)"
+  },
+  {
+   "type": "table",
+   "name": "term_breaks",
+   "tbl_name": "term_breaks",
+   "sql": "CREATE TABLE term_breaks(id INTEGER PRIMARY KEY, scope TEXT, owner_id TEXT, name TEXT, start_date TEXT, end_date TEXT, sort INTEGER)"
+  },
+  {
+   "type": "table",
+   "name": "terms",
+   "tbl_name": "terms",
+   "sql": "CREATE TABLE terms(id TEXT PRIMARY KEY, name TEXT, start_date TEXT, end_date TEXT, sort INTEGER)"
+  }
+ ],
+ "columns": {
+  "meta": [
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "value",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "classes": [
+   {
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "term",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "day",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recurrence",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "anchor_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "time",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "start_time",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "end_time",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "place",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "tch",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "mgr",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "cap",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": "'active'",
+    "pk": 0
+   },
+   {
+    "name": "ended_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "ended_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "server_rev",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "local_rev",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "dirty",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "version",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "1",
+    "pk": 0
+   }
+  ],
+  "members": [
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "name_broken",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "phone",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "opt_out",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "server_rev",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "local_rev",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "dirty",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "version",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "1",
+    "pk": 0
+   }
+  ],
+  "enrollments": [
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 2
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "server_rev",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "local_rev",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "dirty",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   }
+  ],
+  "enrollment_events": [
+   {
+    "name": "seq",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "effective",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "actor",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "source",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "reason",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "attendance": [
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 2
+   },
+   {
+    "name": "session_date",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 3
+   },
+   {
+    "name": "round_no",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "deleted_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "deleted_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "server_rev",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "local_rev",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   },
+   {
+    "name": "dirty",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": "0",
+    "pk": 0
+   }
+  ],
+  "absence_notices": [
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 2
+   },
+   {
+    "name": "session_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 3
+   },
+   {
+    "name": "submitted_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "method",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "interventions": [
+   {
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "session_date",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "action",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "reasons",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_by",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_at",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "source",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "deleted_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "deleted_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "memos": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "written_at",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "session_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "memo",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "written_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "analysis_actions": [
+   {
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "member_no",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "action",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_by",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "recorded_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "result_month",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "sms_log": [
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "sent_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "first_seen_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "terms": [
+   {
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "start_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "end_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "sort",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "class_terms": [
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "start_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "end_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "term_breaks": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "scope",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "owner_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "name",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "start_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "end_date",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "sort",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "analysis_context": [
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "value",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "analysis_inputs": [
+   {
+    "name": "month",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "period_days",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "input_json",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "submitted_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "analysis_results": [
+   {
+    "name": "month",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "result_json",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "received_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "pc_outbox": [
+   {
+    "name": "op_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "payload",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "base_rev",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "pushed_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "result",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "inbox_cursor": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "last_seq",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "acked_seq",
+    "type": "INTEGER",
+    "notnull": 1,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "pending_deletes": [
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "kind",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "from_seq",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "seen_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "decided",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "conflicts": [
+   {
+    "name": "id",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "field",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "pc_value",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "web_value",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "chosen",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "handover_log": [
+   {
+    "name": "class_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "requested_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "received_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "counts",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "hash",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "acked_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "retention_log": [
+   {
+    "name": "run_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "proposal_id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "committed_at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "counts",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "hashes",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "operations": [
+   {
+    "name": "id",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "device",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "hash",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "result",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "audit": [
+   {
+    "name": "seq",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "actor",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "op",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "key",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "detail",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ],
+  "backups": [
+   {
+    "name": "at",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 1
+   },
+   {
+    "name": "path",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "ack_seq",
+    "type": "INTEGER",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   },
+   {
+    "name": "db_hash",
+    "type": "TEXT",
+    "notnull": 0,
+    "dflt": null,
+    "pk": 0
+   }
+  ]
+ }
+}

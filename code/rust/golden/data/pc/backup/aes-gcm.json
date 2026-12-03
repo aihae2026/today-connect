@@ -1,0 +1,41 @@
+[
+ {
+  "name": "short",
+  "input": {
+   "keyB64": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+   "ivB64": "AQEBAQEBAQEBAQEB",
+   "aad": "tc-backup-v2:inst-a",
+   "plaintextB64": "U1FMaXRlIGZvcm1hdCAzAOqwgOynnA=="
+  },
+  "output": {
+   "ciphertextB64": "JbDF3uTazGi+prFABBdDMUJLlBi/Cw==",
+   "tagB64": "8pSO5ZyY9DZng5Abxd55eg=="
+  }
+ },
+ {
+  "name": "empty",
+  "input": {
+   "keyB64": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+   "ivB64": "AQEBAQEBAQEBAQEB",
+   "aad": "tc-backup-v2:inst-a",
+   "plaintextB64": ""
+  },
+  "output": {
+   "ciphertextB64": "",
+   "tagB64": "kF0BlJGqH/9TocPpEs+46Q=="
+  }
+ },
+ {
+  "name": "other-inst",
+  "input": {
+   "keyB64": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+   "ivB64": "AQEBAQEBAQEBAQEB",
+   "aad": "tc-backup-v2:yh",
+   "plaintextB64": "YWJj"
+  },
+  "output": {
+   "ciphertextB64": "F4Pq",
+   "tagB64": "zo07+oxc6mTmld0ePcjO1w=="
+  }
+ }
+]

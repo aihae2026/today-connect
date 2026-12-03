@@ -1,0 +1,18 @@
+name = "todaysconnection-analysis"
+main = "src/index.js"
+compatibility_date = "2026-08-28"
+workers_dev = false
+preview_urls = false
+routes = []
+
+[observability]
+enabled = false
+
+[ai]
+binding = "AI"
+remote = true
+
+[vars]
+# Production uses Workers AI. Offline tests supply ENABLE_AI=false explicitly.
+# Deploy only to a confirmed Workers Free account to enforce no overage charges.
+ENABLE_AI = "true"

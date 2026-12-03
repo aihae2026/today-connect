@@ -1,0 +1,17 @@
+# WASM 대상 크레이트(Cloudflare 워커·브라우저 화면) 전용 작업공간.
+# 네이티브 작업공간(rust/Cargo.toml)과 분리: wasm32-unknown-unknown 으로만 빌드한다.
+[workspace]
+members = ["tc-*"]
+resolver = "2"
+
+[workspace.package]
+version = "1.1.2"
+edition = "2021"
+license = "Apache-2.0"   # 2026-11-12 재단 공개 범위(코드 Apache-2.0)에 맞춤 — 저장소 LICENSE
+publish = false
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

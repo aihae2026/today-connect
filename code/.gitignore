@@ -1,0 +1,109 @@
+.DS_Store
+incoming/
+restored/
+proto/
+node_modules/
+
+# Vercel CLI 인증 토큰 · 로컬 툴 상태 — 절대 커밋 금지.
+# 배포 루트(deploy/) 안에 두지 말 것: `wrangler pages deploy` 는 .gitignore 를
+# 읽지 않으므로 그대로 업로드된다. .gitignore 는 git 만 막는다.
+.local-tool-state/
+deploy/.vcfg/
+deploy/.vercel/
+
+# 로컬 DB 접속 정보(SQL_PASSWORD 등) — 절대 커밋 금지. backend-base/.env.example 참고
+.env
+
+# Azure Functions 로컬 실행 설정 — .env와 같은 값을 담는다(func start 용). 커밋 금지
+local.settings.json
+
+# func start 가 만드는 로컬 스토리지 에뮬레이터(Azurite) 파일 — 로컬 전용, 커밋 금지
+.azurite/
+
+# Cloudflare Workers 로컬 상태·비밀값 (2026-08-29 백엔드 이관)
+.wrangler/
+.dev.vars
+
+# 실제 참여자 출결 원본(엑셀) — 어르신 실명 포함. 절대 커밋 금지 (제3자·취약계층 정보)
+# 가명 파생본만 로컬 DB 적재에 쓴다.
+backdata/
+
+# 로컬 동기화 프로그램 — 비밀값과 로그는 올리지 않는다
+agent/config.json
+agent/node_modules/
+agent/logs/
+
+# 설치본 빌드 산출물 — `npm run package` 로 언제든 다시 만든다.
+# 실행파일 하나가 65MB 라 저장소에 넣을 물건이 아니다(git 은 바이너리를 압축하지도 못한다).
+agent/build/
+agent/dist/
+
+# VAPID 비밀키 (2026-09-09) — 웹 푸시 서명 열쇠.
+# gen-vapid.mjs 가 화면이 아니라 이 파일로 쓴다(터미널 기록·스크롤백에 남지 않게).
+# `wrangler secret put` 에 넣은 **즉시 지우십시오** — 이 파일이 남을 이유가 없다.
+.vapid-private.json
+backend-base/worker/.vapid-private.json
+
+# 문서는 코드 저장소에 두지 않는다.
+*.md
+# 공개본에 들어가야 하는 문서(위 규칙에 걸려 빠졌던 것)
+!/CHANGELOG.md
+!/docs/*.md
+!/rust/spec/*.md
+reports/
+report/
+dev test report/
+archive/
+
+# 실서비스 경로에 없는 것
+side-waitlist-apply/
+# 프론트 정본은 deploy/index.html 하나뿐이다.
+# 이 줄은 사본이 되살아나 커밋되는 것을 막는 안전선이다. 폴더를 다시 만들지 말 것.
+proto-v2/
+backend-base/docker-compose.yml
+backend-base/.env.example
+deploy/seed-loader.html
+deploy/vercel.json
+
+# 빌드 산출물
+dist/
+
+# ═══ 라이선스·법률 문서는 위 `*.md` 규칙에서 예외 ═══════════════════════════
+# 2026-09-11 공개 준비. 이 파일들은 "문서는 코드 저장소에 두지 않는다"의 예외다 —
+# Apache-2.0 제4조는 NOTICE·라이선스 고지를 **배포물에 동봉**할 것을 요구하므로,
+# 저장소에 없으면 준수 자체가 불가능하다. 실제로 `*.md` 한 줄이 이 셋을 모두
+# 막고 있었다(git check-ignore 로 확인). 지우지 말 것.
+!THIRD-PARTY-NOTICES.md
+!docs/legal/*.md
+!README.md
+!CONTRIBUTING.md
+!SECURITY.md
+!docs/local-first-runtime.md
+!docs/local-first-pwa-design.md
+
+# ═══ UX 실브라우저 점검(playwright) 배선 — 2026-09-16 ═════════════════════════
+# 루트 node_modules/ 는 위 5행 규칙이 이미 덮는다(`git check-ignore` 로 확인). 여기 다시 적지 않는다.
+# 대신 이 배선에서 헷갈리기 쉬운 두 가지만 못박아 둔다.
+#
+#   1) package-lock.json 은 **커밋한다**. 무시하지 말 것 —
+#      하네스가 요구하는 playwright 버전(1.62.1)을 팀원 전원이 똑같이 받게 하는 유일한 장치다.
+#      락파일이 없으면 사람마다 다른 브라우저 빌드를 받고, "내 PC 에서는 통과" 가 시작된다.
+#
+#   2) 점검 산출물(스크린샷·findings.json·log.txt)은 저장소에 만들지 않는다.
+#      `npm run ux` 의 기본 출력 위치는 저장소 **바깥**인 `../ux-out/<날짜>/` 다(package.json 참고).
+#      아래 두 줄은 UX_OUT 을 손으로 지정하다 실수로 저장소 안에 떨군 경우의 안전선이다.
+ux-out/
+/dist-ux/
+
+# 서브에이전트가 병렬로 일할 때 쓰는 격리 사본(git worktree)이 여기 생긴다.
+# 저장소 사본이므로 절대 커밋하지 않는다 — 지워도 본 저장소에는 영향이 없다.
+.claude/worktrees/
+!docs/self-hosting.md
+
+# ═══ 운영 설정 분리(2026-11-05, 오픈소스 보완 A) ═══════════════════════════════
+# 워커 설정은 config/deploy.json 에서 생성한다(node scripts/tc-config.mjs wrangler — 배포 스크립트·npm 스크립트가 저절로 부른다).
+# 생성 파일은 올리지 않는다. 예시는 backend-base/worker/wrangler.toml.example.
+# ★ config/deploy.json(실제 값)은 **비공개 정본에서는 추적한다** — Cloudflare Pages 가 git 에서 빌드하기 때문이다.
+#   공개 저장소로 뽑을 때는 그 파일을 빼고 config/deploy.example.json 만 싣는다(docs/self-hosting.md).
+backend-base/worker/wrangler.toml
+backend-base/worker/wrangler.rust.toml

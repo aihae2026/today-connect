@@ -1,0 +1,36 @@
+# 빌드: worker-build 0.8.7 고정(worker =0.8.7 과 shim 모양이 맞는 판 · 0.1.x 금지)
+#   cargo install worker-build --version 0.8.7 --locked --root ~/.cargo-tools/wb087
+#   cd rust/wasm/tc-worker && ~/.cargo-tools/wb087/bin/worker-build --release
+[package]
+name = "tc-worker"
+description = "오늘의연결 서버 워커(backend-base/worker/src/*.js)의 Rust(workers-rs) 판"
+version.workspace = true
+edition = "2024"
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+worker = "=0.8.7"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Headers", "Request", "Response", "ResponseInit", "Crypto", "SubtleCrypto", "CryptoKey", "console"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde-wasm-bindgen = "0.6"
+base64 = "0.22"
+url = "2"
+# W2(domain) 이 쓰는 크레이트 — W2 요청분(sms 규칙 등)
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "wasmbind"] }
+regex = "1"
+
+# 암호(AES-GCM·HMAC·SHA-256·ECDSA P-256)는 WASM 에서 런타임 WebCrypto(crypto.subtle — src/common/wcrypto.rs)로 한다.
+# 순수 Rust 구현은 네이티브 빌드(src/domain/pure 의 골든 시험)에서만 쓴다 — WASM 산출물에는 들어가지 않는다.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+aes-gcm = "0.10"
+p256 = { version = "0.13", features = ["ecdsa"] }

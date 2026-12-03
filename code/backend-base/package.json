@@ -1,0 +1,17 @@
+{
+  "name": "todaysconnection-backend-base",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "오늘의연결 백엔드 — 기관별 D1 스키마와 배포 전 검증 도구.",
+  "scripts": {
+    "verify": "node tools/verify-all.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "jsdom": "^30.0.1"
+  }
+}

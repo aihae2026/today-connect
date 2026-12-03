@@ -1,0 +1,186 @@
+이 디렉터리에는 **두 서체**가 자체 호스팅되어 있고, 둘 다 SIL Open Font
+License 1.1(OFL 1.1) 로 배포되는 네이버 글꼴의 **수정본(Modified Version)** 입니다.
+아래 OFL 1.1 전문은 **두 서체 모두에 동일하게 적용됩니다.**
+
+두 서체 모두 원본 TTF 에서 글자 집합을 추리고 WOFF2 로 변환했습니다. OFL 1.1 은
+이런 변경을 모두 "Modified Version" 으로 규정하며("by adding to, deleting, or
+substituting ... or by changing formats"), 명시적으로 허용합니다. 수정본이므로
+Reserved Font Name 조항(아래 조항 3)에 따라 **사용자에게 보이는 글꼴 이름을
+바꿨고**, 원저작권 표시(nameID 0)는 지우지 않고 그대로 두었습니다.
+※ 파일명에 남아 있는 nanum- / tc- 는 출처를 알아보기 위한 것입니다. OFL 의 제한은
+   "the primary font name as presented to the users" 에만 걸리므로 파일명은
+   해당하지 않습니다.
+
+
+═══════════════════════════════════════════════════════════════════════
+§1. 손글씨 — 강사 동선에 쓰입니다
+═══════════════════════════════════════════════════════════════════════
+
+Copyright (c) 2019, NAVER Corporation (https://hangeul.naver.com/font).
+Font created by CLOVA AI OCR Team.
+
+  위 줄은 폰트 파일 안에 실제로 박혀 있는 저작권 문구를 그대로 옮긴 것입니다
+  (name 테이블 nameID 0 에서 읽었습니다. 원문: "Copyright (c) 2019 NAVER
+  Corporation. All rights reserved. Font created by CLOVA AI OCR Team.").
+
+원본: 네이버 "나눔손글씨 할아버지의나눔" (클로바 나눔손글씨 시리즈)
+파일:
+  nanum-handwriting-grandpa-ks.woff2     상용 음절 2,350자 + 영문·숫자·기호
+  nanum-handwriting-grandpa-rest.woff2   나머지 한글 음절 8,822자
+
+첫 방문 전송량을 줄이려고 unicode-range 로 두 조각으로 나눴습니다. 둘을 합치면
+현대 한글 11,172자를 모두 덮습니다(겹치는 글자 없음, 빈 글리프 없음).
+
+바꾼 이름: **"TC Handwriting Grandpa"** (한글: "TC 손글씨 할아버지")
+  "나눔"/"Nanum" 을 쓰지 않습니다(같은 서체의 두 조각이므로 이름이 같아야 합니다).
+
+출처 및 라이선스 근거
+  - https://hangeul.naver.com/font
+      "네이버 마루 부리 글꼴과 클로바 나눔손글씨도 나눔 글꼴과 같은 오픈
+       라이선스 글꼴로 동일한 저작권 규정을 적용받습니다."
+      "모든 글꼴은 다운로드 혹은 웹폰트 URL을 통해 자유롭게 사용할 수 있습니다."
+      "글꼴 자체를 유료로 판매하는 것을 제외한 상업적인 사용이 가능합니다."
+  - https://hangeul.naver.com/font/clova   (할아버지의나눔이 실린 배포 페이지)
+  - https://help.naver.com/support/contents/contents.help?serviceNo=1074&categoryNo=3497
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+      (네이버 고지: 한글본은 참고용이고 **법적 효력은 영문에 한합니다.**)
+
+
+═══════════════════════════════════════════════════════════════════════
+§2. 고딕(라운드) — 담당자·관리자 업무 화면에 쓰입니다   (2026-09-16 추가)
+═══════════════════════════════════════════════════════════════════════
+
+Copyright (c) 2017, NAVER Corporation (https://www.navercorp.com/)
+with Reserved Font Name NanumSquareRound.
+Font designed by Sandoll Communications Inc.
+
+  위 줄의 앞머리는 폰트 파일 안에 박혀 있는 저작권 문구를 그대로 옮긴 것입니다
+  (name 테이블 nameID 0. 원문: "Copyright (c) 2017 NAVER Corporation. All rights
+  reserved. Font designed by Sandoll Communications Inc."). "with Reserved Font
+  Name" 줄은 네이버 공식 라이선스 안내 페이지의 저작권 선언문에서 옮겼습니다 —
+  **그 목록에 NanumSquareRound 가 이름으로 직접 올라가 있습니다.**
+
+원본: 네이버 "나눔스퀘어라운드" (NanumSquareRound, 2017)
+파일:
+  tc-square-round-regular.woff2   굵기 400   159,772 바이트
+  tc-square-round-bold.woff2      굵기 700   164,764 바이트
+
+unicode-range 로 쪼개지 않았습니다. 원본이 현대 한글 11,172자 중 **2,479자에만
+실제 외곽선을 갖고 있고** 나머지 8,693자는 cmap 에만 올라 있고 비어 있어서,
+속이 찬 글자(한글 2,479자 + 비한글 1,099자)만 담았기 때문입니다. 한 벌이 160KB
+안팎이라 나눌 이유가 없습니다. 담지 않은 글자는 브라우저가 OS 글꼴로 그립니다.
+
+바꾼 이름: **"TC Square Round"**
+  "나눔"/"Nanum"/"NanumSquareRound" 를 쓰지 않습니다. 굵기 두 벌은 같은 서체의
+  두 굵기이므로 family 이름이 같고 subfamily 만 Regular/Bold 로 다릅니다.
+  원본 파일의 nameID 7(상표: "NanumSquareRoundR is a registered trademark of
+  NAVER Coporation")은 **제거했습니다** — 수정본에 남기면 사실과 다릅니다.
+  nameID 13/14(라이선스 설명·URL)는 원본이 OFL 이 아닌 값을 담고 있어
+  OFL 1.1 문구와 공식 URL 로 바로잡았습니다.
+
+출처 및 라이선스 근거
+  - https://help.naver.com/service/30016/contents/18088?lang=ko
+      네이버 나눔글꼴 라이선스 안내(공식 전문). 저작권 선언문의 Reserved Font
+      Name 목록에 NanumSquareRound 가 명시돼 있고, 이어서
+      "This Font Software is licensed under the SIL Open Font License, Version 1.1."
+      (한글 번역은 참고용이며 **법적 효력은 영문에 한합니다.**)
+  - https://hangeul.naver.com/font
+      "네이버 글꼴은 본 저작권 안내와 라이선스 전문을 포함해서 다른 소프트웨어와
+       번들하거나 재배포 또는 판매가 가능하고 자유롭게 수정, 재배포하실 수 있습니다."
+  - https://hangeul.naver.com/2017/nanum   (나눔스퀘어라운드 배포 페이지)
+  - https://openfontlicense.org/ofl-faq/   FAQ 2.6 — 서브셋은 Modified Version 이고
+      그 경우 Reserved Font Name 을 쓸 수 없습니다.
+  ※ 네이버 공식 배포 zip 에는 LICENSE 텍스트 파일이 들어 있지 않습니다(실측 확인).
+    그래서 OFL 전문을 이 파일로 직접 동봉합니다 — OFL 조항 2 의 "each copy
+    contains the above copyright notice and this license" 를 지키기 위함입니다.
+
+
+아래는 SIL Open Font License 1.1 전문입니다. **위 두 서체 모두에 적용됩니다.**
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

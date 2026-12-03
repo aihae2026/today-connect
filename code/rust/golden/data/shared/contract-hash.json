@@ -1,0 +1,144 @@
+[
+ {
+  "name": "empty",
+  "input": {
+   "rows": []
+  },
+  "output": {
+   "text": "",
+   "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ {
+  "name": "one-class",
+  "input": {
+   "rows": [
+    {
+     "id": "c1",
+     "name": "가짜 노래교실",
+     "term": null,
+     "day": "월",
+     "recurrence": "weekly",
+     "anchorDate": null,
+     "time": "10:00",
+     "startTime": null,
+     "endTime": null,
+     "place": "1층",
+     "tch": "강사A",
+     "mgr": null,
+     "cap": 12,
+     "enr": 2,
+     "wait": 0,
+     "rowVersion": "2026-09-01 00:00:00"
+    }
+   ]
+  },
+  "output": {
+   "text": "{\"id\":\"c1\",\"name\":\"가짜 노래교실\",\"term\":null,\"day\":\"월\",\"recurrence\":\"weekly\",\"anchorDate\":null,\"time\":\"10:00\",\"startTime\":null,\"endTime\":null,\"place\":\"1층\",\"tch\":\"강사A\",\"mgr\":null,\"cap\":12,\"enr\":2,\"wait\":0,\"rowVersion\":\"2026-09-01 00:00:00\"}",
+   "hash": "240d4b4150470f487384f8c1c86a5a83f425ea0cf5a7f82cef4d514560858b62"
+  }
+ },
+ {
+  "name": "members-unicode",
+  "input": {
+   "rows": [
+    {
+     "memberNo": "90001",
+     "name": "홍길동"
+    },
+    {
+     "memberNo": "90002",
+     "name": "(이름 확인 필요)",
+     "nameBroken": true
+    }
+   ]
+  },
+  "output": {
+   "text": "{\"memberNo\":\"90001\",\"name\":\"홍길동\"}\n{\"memberNo\":\"90002\",\"name\":\"(이름 확인 필요)\",\"nameBroken\":true}",
+   "hash": "fff59c555ead1f52a69c1b23a245377821740d2f0006536520b769bed11f0bc1"
+  }
+ },
+ {
+  "name": "attendance-nulls",
+  "input": {
+   "rows": [
+    {
+     "classId": "c1",
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "출석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "tch@example.invalid"
+    },
+    {
+     "classId": "c1",
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    }
+   ]
+  },
+  "output": {
+   "text": "{\"classId\":\"c1\",\"memberNo\":\"90001\",\"roundNo\":36,\"sessionDate\":\"2026-09-07\",\"status\":\"출석\",\"recordedAt\":\"2026-09-07T01:00:00.000Z\",\"recordedBy\":\"tch@example.invalid\"}\n{\"classId\":\"c1\",\"memberNo\":\"90002\",\"roundNo\":36,\"sessionDate\":\"2026-09-07\",\"status\":null,\"recordedAt\":null,\"recordedBy\":null}",
+   "hash": "6ecdd63a4ecf65b62698278227ad59a60dd9d94d0a441dceeae54c1895a23aa6"
+  }
+ },
+ {
+  "name": "escapes",
+  "input": {
+   "rows": [
+    {
+     "s": "a\"b\\c\nd e",
+     "n": 1.5,
+     "z": 0,
+     "neg": -3,
+     "big": 12345678901,
+     "t": true,
+     "f": false
+    }
+   ]
+  },
+  "output": {
+   "text": "{\"s\":\"a\\\"b\\\\c\\nd e\",\"n\":1.5,\"z\":0,\"neg\":-3,\"big\":12345678901,\"t\":true,\"f\":false}",
+   "hash": "b0bb44f4fcd987c372a8bd732ec4f6cfbfcdff017111f7ec878f5be5dba609ba"
+  }
+ },
+ {
+  "name": "terms-row",
+  "input": {
+   "rows": [
+    {
+     "terms": [
+      {
+       "id": "t1",
+       "name": "2026 가을",
+       "start": "2026-09-01",
+       "end": "2026-12-31",
+       "sort": 0
+      }
+     ],
+     "classTerms": [],
+     "breaks": [
+      {
+       "id": 7,
+       "scope": "term",
+       "ownerId": "t1",
+       "name": "추석",
+       "start": "2026-09-24",
+       "end": "2026-09-27",
+       "sort": 0
+      }
+     ]
+    }
+   ]
+  },
+  "output": {
+   "text": "{\"terms\":[{\"id\":\"t1\",\"name\":\"2026 가을\",\"start\":\"2026-09-01\",\"end\":\"2026-12-31\",\"sort\":0}],\"classTerms\":[],\"breaks\":[{\"id\":7,\"scope\":\"term\",\"ownerId\":\"t1\",\"name\":\"추석\",\"start\":\"2026-09-24\",\"end\":\"2026-09-27\",\"sort\":0}]}",
+   "hash": "7c87561e4f32eec5187f78b3c0dd206d77bf2d293370417bc90c2a2d0923f280"
+  }
+ }
+]

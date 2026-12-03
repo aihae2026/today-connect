@@ -1,0 +1,53 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/export/attendance-keys",
+  "query": {
+   "from": "<D-60>"
+  },
+  "contentType": null,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/api/export/attendance",
+  "query": {},
+  "contentType": null,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/api/export/interventions",
+  "query": {},
+  "contentType": null,
+  "body": null
+ },
+ {
+  "method": "GET",
+  "path": "/api/export/sms-policy",
+  "query": {},
+  "contentType": null,
+  "body": null
+ },
+ {
+  "method": "POST",
+  "path": "/api/sync/heartbeat",
+  "query": {},
+  "contentType": "application/json",
+  "body": {
+   "at": "<TS>",
+   "rows": 9,
+   "error": null,
+   "자동발송": {
+    "사용": true,
+    "로컬정지": false,
+    "마지막점검": null,
+    "오늘보낸수": 0,
+    "오늘확인불가수": 0,
+    "오늘미발송수": 0,
+    "어제미발송수": 0,
+    "이유": ""
+   }
+  }
+ }
+]

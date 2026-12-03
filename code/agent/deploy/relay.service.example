@@ -1,0 +1,22 @@
+[Unit]
+Description=오늘의연결 개인정보 비저장 암호화 중계
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/todaysconnection-agent
+ExecStart=/usr/bin/node src/local-first/relay.mjs
+EnvironmentFile=/etc/todaysconnection/relay.env
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/todaysconnection
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

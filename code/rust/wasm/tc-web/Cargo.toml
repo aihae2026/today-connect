@@ -1,0 +1,19 @@
+[package]
+name = "tc-web"
+description = "오늘의연결 브라우저 화면(deploy/*.js · index.html 순수 로직)의 Rust(WASM) 판"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# 버전 고정 — wasm-bindgen 은 CLI(build.sh 가 확인)와 정확히 같아야 한다.
+[dependencies]
+wasm-bindgen = "=0.2.130"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex-lite = "=0.1.9"
+miniz_oxide = { version = "=0.9.1", default-features = false, features = ["with-alloc"] }
+chrono = { version = "0.4", default-features = false, features = ["alloc"] }
+sha2 = { version = "0.10", default-features = false }

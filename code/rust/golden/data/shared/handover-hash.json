@@ -1,0 +1,262 @@
+[
+ {
+  "name": "all-empty",
+  "input": {
+   "enrollments": [],
+   "attendance": [],
+   "notices": []
+  },
+  "output": {
+   "hash": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+  }
+ },
+ {
+  "name": "typical",
+  "input": {
+   "enrollments": [
+    {
+     "memberNo": "90001",
+     "name": "홍길동",
+     "status": "active"
+    },
+    {
+     "memberNo": "90002",
+     "name": "김가짜",
+     "status": "inactive",
+     "nameBroken": true
+    }
+   ],
+   "attendance": [
+    {
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 37,
+     "sessionDate": "2026-09-14",
+     "status": "출석",
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "결석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "a@example.invalid"
+    }
+   ],
+   "notices": [
+    {
+     "memberNo": "90002",
+     "sessionDate": "2026-09-07",
+     "submittedAt": "2026-09-06T23:00:00.000Z",
+     "method": "phone"
+    }
+   ]
+  },
+  "output": {
+   "hash": "aa3848dbf1525124f18df456163ccf354e54263f105b2e5365ed44c8491f700b"
+  }
+ },
+ {
+  "name": "only-attendance",
+  "input": {
+   "enrollments": [],
+   "attendance": [
+    {
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 37,
+     "sessionDate": "2026-09-14",
+     "status": "출석",
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "결석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "a@example.invalid"
+    }
+   ],
+   "notices": []
+  },
+  "output": {
+   "hash": "fa6bbe9f078e3eb4ca3bc3e9062ad4c8442bd6f8e55880702b57411125fcf09d"
+  }
+ },
+ {
+  "name": "sort-handover-attendance",
+  "input": {
+   "fn": "sortHandoverAttendance",
+   "rows": [
+    {
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "결석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "a@example.invalid"
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 37,
+     "sessionDate": "2026-09-14",
+     "status": "출석",
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    }
+   ]
+  },
+  "output": [
+   {
+    "memberNo": "90001",
+    "roundNo": 36,
+    "sessionDate": "2026-09-07",
+    "status": null,
+    "recordedAt": null,
+    "recordedBy": null
+   },
+   {
+    "memberNo": "90001",
+    "roundNo": 37,
+    "sessionDate": "2026-09-14",
+    "status": "출석",
+    "recordedAt": null,
+    "recordedBy": null
+   },
+   {
+    "memberNo": "90002",
+    "roundNo": 36,
+    "sessionDate": "2026-09-07",
+    "status": "결석",
+    "recordedAt": "2026-09-07T01:00:00.000Z",
+    "recordedBy": "a@example.invalid"
+   }
+  ]
+ },
+ {
+  "name": "sort-retention-attendance",
+  "input": {
+   "fn": "sortRetentionAttendance",
+   "rows": [
+    {
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 37,
+     "sessionDate": "2026-09-14",
+     "status": "출석",
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "결석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "a@example.invalid"
+    }
+   ]
+  },
+  "output": [
+   {
+    "memberNo": "90001",
+    "roundNo": 36,
+    "sessionDate": "2026-09-07",
+    "status": null,
+    "recordedAt": null,
+    "recordedBy": null
+   },
+   {
+    "memberNo": "90002",
+    "roundNo": 36,
+    "sessionDate": "2026-09-07",
+    "status": "결석",
+    "recordedAt": "2026-09-07T01:00:00.000Z",
+    "recordedBy": "a@example.invalid"
+   },
+   {
+    "memberNo": "90001",
+    "roundNo": 37,
+    "sessionDate": "2026-09-14",
+    "status": "출석",
+    "recordedAt": null,
+    "recordedBy": null
+   }
+  ]
+ },
+ {
+  "name": "retention-dated-hash",
+  "input": {
+   "attendance": [
+    {
+     "memberNo": "90001",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": null,
+     "recordedAt": null,
+     "recordedBy": null
+    },
+    {
+     "memberNo": "90002",
+     "roundNo": 36,
+     "sessionDate": "2026-09-07",
+     "status": "결석",
+     "recordedAt": "2026-09-07T01:00:00.000Z",
+     "recordedBy": "a@example.invalid"
+    },
+    {
+     "memberNo": "90001",
+     "roundNo": 37,
+     "sessionDate": "2026-09-14",
+     "status": "출석",
+     "recordedAt": null,
+     "recordedBy": null
+    }
+   ],
+   "notices": [
+    {
+     "memberNo": "90002",
+     "sessionDate": "2026-09-07",
+     "submittedAt": "2026-09-06T23:00:00.000Z",
+     "method": "phone"
+    }
+   ]
+  },
+  "output": {
+   "hash": "4e408aaa3ba60bdb4fc21b631b4e7792b9855308ebb7e9c2c9114e1bbbb0b5cb"
+  }
+ }
+]
